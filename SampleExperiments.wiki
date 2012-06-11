@@ -1,0 +1,13 @@
+= SESSL by Example =
+
+== Basics ==
+
+{{{
+#!scala
+
+class Test {
+def wiki_test(text: String) = text
+}
+}}}
+
+== Scripting ==

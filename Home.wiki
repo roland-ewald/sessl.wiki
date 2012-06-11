@@ -12,16 +12,7 @@ Currently, bindings are available for:
 
 == Documentation ==
 
-* [User Guide]
-* [Sample Experiments]
-
-{{{
-#!scala
-
-class Test {
-def wiki_test(text: String) = text
-}
-}}}
-
+* [[UserGuide|User Guide]]
+* [[SampleExperiments|Sample Experiments]]
 
 == How to contribute ==
