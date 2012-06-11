@@ -1,13 +1,27 @@
-= SESSL by Example =
+= **SESSL by Example** =
 
-== Basics ==
+== **Basics** ==
 
 {{{
 #!scala
-
-class Test {
-def wiki_test(text: String) = text
+import sessl._
+import sessl.james._
+execute{
+	new Experiment {
+		model = "./TestModel.sr"
+	}
 }
 }}}
 
-== Scripting ==
+=== **Parameter Scans** ===
+
+=== **Observation** ===
+
+=== **Result Storage** ===
+
+=== **Reporting** ===
+
+=== **Performance Analysis** ===
+
+
+== **Scripting** ==

@@ -16,3 +16,5 @@ Currently, bindings are available for:
 * [[SampleExperiments|Sample Experiments]]
 
 == **How to contribute** ==
+
+For more details, see the [[DeveloperGuide|Developer Guide]].
