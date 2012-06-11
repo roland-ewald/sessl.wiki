@@ -1,5 +1,9 @@
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
+* SESSL is a domain-specific language for simulation experiments.
+* SESSL is implemented in [[http://scala-lang.org|Scala]], hence it is fully compatible with Java.
+* SESSL experiments are reproducible and easy to specify.
+
 == **Features** ==
 
 Currently, bindings are available for:
@@ -7,6 +11,8 @@ Currently, bindings are available for:
 * [[http://jamesii.org|JAMES II]]
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
 * [[http://omnetpp.org|OMNeT++]] (experimental)
+
+If you want to use SESSL with another simulation system, [[mailto:roland.ewald@acm.org|contact me]] --- developing a new binding is usually straightfoward.
 
 == **Installation** ==
 
