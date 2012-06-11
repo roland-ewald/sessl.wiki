@@ -1,6 +1,6 @@
-= SESSL: Simulation Experiment Specification via a Scala Layer =
+= **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
-== Features ==
+== **Features** ==
 
 Currently, bindings are available for:
 
@@ -8,11 +8,11 @@ Currently, bindings are available for:
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
 * [[http://omnetpp.org|OMNeT++]] (experimental)
 
-== Installation ==
+== **Installation** ==
 
-== Documentation ==
+== **Documentation** ==
 
 * [[UserGuide|User Guide]]
 * [[SampleExperiments|Sample Experiments]]
 
-== How to contribute ==
+== **How to contribute** ==
