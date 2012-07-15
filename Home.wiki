@@ -104,4 +104,4 @@ For more details, see the [[DeveloperGuide|Developer Guide]].
 
 == **Acknowledgements** ==
 
-The research project [[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|ALeSiA]] (also see [[https://plus.google.com/u/0/101844506930850996299|here]]), for which this code was written is, funded by the DFG (German Research Foundation), grant //DFG (EW 127/1-1)//.
+The development of this tool was supported by funding from the DFG (German Research Foundation) via the [[http://diemosiris.de|research training group 1387 (dIEM oSiRiS)]] and the [[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|ALeSiA]] research project (also see [[https://plus.google.com/u/0/101844506930850996299|here]]), grant  [[http://gepris.dfg.de/gepris/OCTOPUS/?module=gepris&task=showDetail&context=projekt&id=213221189|EW 127/1-1]]//.
