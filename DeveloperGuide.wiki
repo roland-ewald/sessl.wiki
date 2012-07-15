@@ -4,7 +4,7 @@
 
 * The [[http://scala-tools.org/mvnsites/maven-scala-plugin|Maven Scala plugin]] is used, so you can compile SESSL by executing {{{mvn scala:compile scala:testCompile}}} in the root directoy.
 
-* Each module (except {{{sessl-release}}}, which is only used to join everything for a release) already contains an [[http://eclipse.org|Eclipse]] {{{.project}}} file; in case you use Eclipse this should make the import as Scala-Maven more stable. The recommended setup is [[http://www.eclipse.org/downloads/packages/release/indigo/sr2|Eclipse Indigo]] (the package _Eclipse IDE for Java Developers_ has Maven support already installed) and the [[http://scala-ide.org|ScalaIDE]] plug-in (both version 2.0.2 and 2.1 M1 should work, but make sure you use the update site for Scala 2.9.2).
+* Each module (except {{{sessl-release}}}, which is only used to join everything for a release) already contains an [[http://eclipse.org|Eclipse]] {{{.project}}} file; in case you use Eclipse this should make the import as Scala-Maven more stable. The recommended setup is [[http://www.eclipse.org/downloads/packages/release/indigo/sr2|Eclipse Indigo]] (the package //Eclipse IDE for Java Developers// has Maven support already installed) and the [[http://scala-ide.org|ScalaIDE]] plug-in (both version 2.0.2 and 2.1 M1 should work, but make sure you use the update site for Scala 2.9.2).
 
 * In general, the rules of the [[http://docs.scala-lang.org/style|Scala Style Guide]] should be followed (this is not always the case yet, but when in doubt you should follow to the recommendations given there).
 
