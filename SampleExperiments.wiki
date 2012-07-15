@@ -1,18 +1,5 @@
 = **SESSL by Example** =
 
-== **Basics** ==
-
-{{{
-#!scala
-import sessl._
-import sessl.james._
-execute{
-	new Experiment {
-		model = "./TestModel.sr"
-	}
-}
-}}}
-
 === **Parameter Scans** ===
 
 === **Observation** ===
@@ -22,6 +9,5 @@ execute{
 === **Reporting** ===
 
 === **Performance Analysis** ===
-
 
 == **Scripting** ==
