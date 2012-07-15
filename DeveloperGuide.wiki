@@ -1,5 +1,5 @@
 = **Developer Guide** =
 
-* [[http://maven.apache.org|Maven 3]] is used as a built system. If you want to contribute a new binding, ....
+* [[http://maven.apache.org|Maven 3]] is used to build the project. If you want to contribute a new binding for a simulation system (let's call it {{{mysim}}}), just create a directory called {{{sessl-mysim}}} and define a new module for the project. In case {{{mysim}}} is implemented in a JVM-compatible language, add the required JARs to the Maven dependencies and put them online before you issue a pull request (or, if that's easier for you, you can also mail them; they will then just be included in the Maven repository at {{{http://sessl.org/maven}}}).
 
 * In general, the recommendations of the [[http://docs.scala-lang.org/style|Scala Style Guide]] should be followed (this is not always the case yet, but when in doubt default to the recommendations given there).
