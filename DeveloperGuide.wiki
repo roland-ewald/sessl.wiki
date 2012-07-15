@@ -8,6 +8,6 @@
 
 * In general, the rules of the [[http://docs.scala-lang.org/style|Scala Style Guide]] should be followed (this is not always the case yet, but when in doubt you should follow to the recommendations given there).
 
-* Currently, [[http://junit.org|JUnit]] is used for your unit tests. Please make sure the tests can execute in any test environment (or are ignored otherwise).
+* Currently, we use [[http://junit.org|JUnit]] for testing. Please make sure your tests can execute in any test environment (or are skipped if the environment is different).
 
-* If anything else is unclear, [[mailto:roland.ewald@acm.org|just get in touch]]
+* If anything else is unclear, [[mailto:roland.ewald@acm.org|just get in touch]].
