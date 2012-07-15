@@ -27,15 +27,17 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 
 == **Features** ==
 
-* Multi-dimensional parameter scans
-* Result storage
-* Output aggregation
-* Report generation
-* Event handling
-* Configuration of relevant algorithms (RNGs, simulators, etc.)
-* Runtime performance analysis
-* Complex replication and simulation stopping conditions
-* Simulation-based optimization (implementations of the interface are not released yet)
+* **Multi-dimensional parameter scans**
+* **Result storage**
+* **Output aggregation**
+* **Report generation**
+* **Parallel Execution**
+* **Event handling**
+* **Runtime performance analysis**
+* **Complex replication and simulation stopping conditions**
+* **Algorithm configuration** (RNGs, simulators, etc.)
+* **Automatic algorithm selection** (if supported by simulation system)
+* **Simulation-based optimization** (implementations of the interface are not released yet)
 
 === **Currently, bindings are available for:** ===
 
