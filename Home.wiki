@@ -1,7 +1,7 @@
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
 <<float right>>
-{{images/sessl-logo.png|SESSL Logo}}
+{{images/sessl-logo-small.png|SESSL Logo}}
 <</float>>
 
 * SESSL is a domain-specific language for simulation experiments.
