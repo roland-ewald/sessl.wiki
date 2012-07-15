@@ -119,5 +119,7 @@ The development of this tool was supported by the DFG (German Research Foundatio
 [[http://wwwmosi.informatik.uni-rostock.de/mosi|{{images/mosi-logo.png|Modeling & Simulation Research Group @ University of Rostock}}]]
 <</float>>
 <<float right>>
-[[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|{{images/alesia-logo.jpg|ALeSiA project}}]]
+[[http://www.diemosiris.de|{{images/diemosiris-logo.jpg|Research Training Group dIEM oSiRiS}}]]
 <</float>>
+
+[[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|{{images/alesia-logo.jpg|ALeSiA project}}]]
