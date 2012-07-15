@@ -1,6 +1,6 @@
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
-<<float right>>
+<<float left>>
 {{images/sessl-logo-small.png|SESSL Logo}}
 <</float>>
 
