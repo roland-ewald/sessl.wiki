@@ -1,1 +1,16 @@
 = **SESSL User Guide** =
+
+== **The Basics** ==
+
+SESSL comes as a set of {{{jar}}} files, which you need to include into the classpath of your project. Most of the time, you will just need two of them: 
+
+{{{
+#!scala
+import sessl._
+import sessl.james._
+execute{
+  new Experiment {
+    //.. your configuration goes here
+  }
+}
+}}}
