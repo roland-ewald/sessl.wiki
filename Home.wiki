@@ -23,7 +23,7 @@ execute{
 }}}
 
 This experiment simulates the model stored in {{{my.model}}} until the execution time exceeds {{{3 seconds}}} or until a simulation time of {{{100}}} is reached.
-The model parameters {{{x}}} and {{{y}}} are iterated over {{{1,2,...,10}}} and {{{2,4,...,20}}}, respectively, so that **1000 simulation runs** are carried out overall: each of the 100 model configurations {{{(x,y) = (1,2), (1,4), ..., (1,20), (2,2), (2,4), ... (10,20)}}} is replicated {{{10}}} times.
+A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} are iterated over {{{1,2,...,10}}} and {{{2,4,...,20}}}, respectively, so that **1000 simulation runs** are carried out overall: each of the 100 model configurations {{{(x,y) = (1,2), (1,4), ..., (1,20), (2,2), (2,4), ... (10,20)}}} is replicated {{{10}}} times.
 
 == **Features** ==
 
@@ -31,10 +31,11 @@ The model parameters {{{x}}} and {{{y}}} are iterated over {{{1,2,...,10}}} and 
 * Result storage
 * Output aggregation
 * Report generation
+* Event handling
 * Configuration of relevant algorithms (RNGs, simulators, etc.)
 * Runtime performance analysis
 * Complex replication and simulation stopping conditions
-* Simulation-based optimization (not released yet)
+* Simulation-based optimization (implementations of the interface are not released yet)
 
 === **Currently, bindings are available for:** ===
 
