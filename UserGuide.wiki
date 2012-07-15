@@ -15,7 +15,7 @@ import sessl.james._
 //...
 }}}
 
-SESSL experiments are run by invoking the predefined {{{execute}}} function. This function takes one  (or more) Experiment objects and triggers their execution. If only a single experiment shall be executed, Scala permits to call {{{execute}}} with curly braces. Otherwise, parentheses have to be used.
+SESSL experiments are run by invoking the predefined {{{execute}}} function. This function takes one  (or more) Experiment objects and triggers their execution. If only a single experiment shall be executed, Scala permits to call {{{execute}}} with curly braces. Otherwise, parentheses have to be used:
 
 {{{
 #!scala
@@ -42,4 +42,16 @@ val exp2 = new Experiment {
 execute(exp1,exp2)
 }}}
 
-== ** General configuration ** ==
+== ** General Experiment Configuration ** ==
+
+{{{
+#!scala
+import sessl._
+import sessl.james._
+
+execute{
+  new Experiment {
+    model = "./model.sr"
+  }
+}
+}}}
