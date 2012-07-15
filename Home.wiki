@@ -1,10 +1,14 @@
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
+<<float right>>
+{{images/sessl-logo.png|SESSL Logo}}
+<</float>>
+
 * SESSL is a domain-specific language for simulation experiments.
 * SESSL is implemented in [[http://scala-lang.org|Scala]], hence it is fully compatible with Java.
 * SESSL experiments are reproducible and easy to specify.
 
-**Executing a simple SESSL experiment** looks like this:
+=== **Sample experiment** ===
 
 {{{
 #!scala
@@ -13,17 +17,15 @@ execute{
     model = "my.model"
     stopTime = AfterWallClockTime(seconds = 3) or AfterSimSteps(100)
     scan("x" <~ Range(1,1,10), "y" <~ Range(2,2,20))
-	replications = 10
+    replications = 10
   }
 }
 }}}
 
-This sample experiment simulates the model stored in {{{my.model}}} until the execution time exceeds {{{3 seconds}}} or until a simulation time of {{{100}}} is reached.
+This experiment simulates the model stored in {{{my.model}}} until the execution time exceeds {{{3 seconds}}} or until a simulation time of {{{100}}} is reached.
 The model parameters {{{x}}} and {{{y}}} are iterated over {{{1,2,...,10}}} and {{{2,4,...,20}}}, respectively, so that **1000 simulation runs** are carried out overall: each of the 100 model configurations {{{(x,y) = (1,2), (1,4), ..., (1,20), (2,2), (2,4), ... (10,20)}}} is replicated {{{10}}} times.
 
 == **Features** ==
-
-SESSL supports:
 
 * Multi-dimensional parameter scans
 * Result storage
@@ -34,7 +36,7 @@ SESSL supports:
 * Complex replication and simulation stopping conditions
 * Simulation-based optimization (not released yet)
 
-Currently, bindings are available for:
+=== **Currently, bindings are available for:** ===
 
 * [[http://jamesii.org|JAMES II]]
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
@@ -45,8 +47,9 @@ The functionality available depends on the binding that is used. (So far, the JA
 
 == **Installation** ==
 
-Simply download the ZIP file, extract it, and add the JAR files to your project.
-Alternatively, you may add dependencies to {{sessl-james}}, {{sessl-omnetpp}}, or {{sessl-sbmlsim}} to your Maven configuration like this:
+Simply download the latest release and add the JAR files to your project.
+
+If you use **Maven**, you can simply add dependencies to {{{sessl-james}}}, {{{sessl-omnetpp}}}, or {{{sessl-sbmlsim}}} to your {{{pom.xml}}} like this:
 
 {{{
 #!xml
