@@ -4,9 +4,9 @@
 {{images/sessl-logo-small.png|SESSL Logo}}
 <</float>>
 
-* **SESSL is a domain-specific language for simulation experiments.**//
-* **SESSL is implemented in [[http://scala-lang.org|Scala]], hence fully compatible with Java.**//
-* **SESSL experiments are reproducible and easy to specify.**//
+* SESSL is a domain-specific language for simulation experiments.//
+* SESSL is implemented in [[http://scala-lang.org|Scala]], hence fully compatible with Java.//
+* SESSL experiments are reproducible and easy to specify.//
 
 === **Sample experiment** ===
 
@@ -58,7 +58,7 @@ If you use Maven, you can simply add dependencies to {{{sessl-james}}}, {{{sessl
 <dependency>
   <groupId>org.sessl</groupId>
   <artifactId>sessl</artifactId>
-  <version>0.7</version> //use most current version here
+  <version>0.7</version> <!-- Use current version here-->
 </dependency>
 }}}
 
