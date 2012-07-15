@@ -7,7 +7,7 @@
 * SESSL is a domain-specific language for simulation experiments.//
 * SESSL is implemented in [[http://scala-lang.org|Scala]], hence fully compatible with Java.//
 * SESSL experiments are reproducible and easy to specify.//
-* SESSL is free, both as in beer and as in speech ([[http://www.apache.org/licenses/LICENSE-2.0.html|Apache 2.0 license]]). //
+* SESSL is free as in beer **and** speech ([[http://www.apache.org/licenses/LICENSE-2.0.html|Apache 2.0 license]]). //
 
 === **Sample experiment** ===
 
