@@ -39,6 +39,8 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 * **Automatic algorithm selection** (if supported by simulation system)
 * **Simulation-based optimization** (implementations of the interface are not released yet)
 
+Which of these features are available depends on the binding to a concrete simulation system.
+
 === **Currently, bindings are available for:** ===
 
 * [[http://jamesii.org|JAMES II]]
