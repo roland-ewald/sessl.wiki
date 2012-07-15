@@ -94,6 +94,7 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 * [[UserGuide|User Guide]]
 * [[SampleExperiments|Sample Experiments]]
+* [[DeveloperGuide|Developer Guide]]
 
 == **How to contribute** ==
 
