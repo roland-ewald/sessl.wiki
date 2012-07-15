@@ -22,22 +22,23 @@ SESSL experiments are run by invoking the predefined {{{execute}}} function. Thi
 import sessl._
 import sessl.james._
 
-//Call single experiment
+//Call single experiment:
+
 execute{
   new Experiment {
     //.. your configuration goes here
   }
 }
 
+//Call multiple experiments:
+
 val exp1 = new Experiment {
   //.. your configuration
 }
-
 val exp2 = new Experiment {
   //.. your configuration
 }
 
-//Call multiple experiments:
 execute(exp1,exp2)
 }}}
 
