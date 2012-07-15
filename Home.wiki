@@ -101,3 +101,7 @@ Please use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]]
 Contributions, particularly regarding bindings for other simulation systems, are always welcome.
 
 For more details, see the [[DeveloperGuide|Developer Guide]].
+
+== **Acknowledgements** ==
+
+The research project [[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|ALeSiA]] (also see [[https://plus.google.com/u/0/101844506930850996299|here]]), for which this code was written is, funded by the DFG (German Research Foundation), grant //DFG (EW 127/1-1)//.
