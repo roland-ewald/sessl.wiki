@@ -6,7 +6,8 @@ SESSL comes as a set of {{{jar}}} files, which you need to include into the clas
 
 To conveniently use SESSL constructs, it makes sense to at first import both the major SESSL language elements (package {{{sessl}}}) and the binding (a package called {{{sessl.simsystem}}}, e.g. {{{sessl.james}}}). //(This is not considered best practice; however, it may make __learning__ SESSL easier, as one can now use editors with auto-complete etc.)//
 
-Hence, you could write the following: 
+Hence, you could start out as follows: 
+
 {{{
 #!scala
 import sessl._
@@ -14,13 +15,30 @@ import sessl.james._
 //...
 }}}
 
+SESSL experiments are run by invoking the predefined {{{execute}}} function. This function takes one  (or more) Experiment objects and triggers their execution. If only a single experiment shall be executed, Scala permits to call {{{execute}}} with curly braces. Otherwise, parentheses have to be used.
+
 {{{
 #!scala
 import sessl._
 import sessl.james._
+
+//Call single experiment
 execute{
   new Experiment {
     //.. your configuration goes here
   }
 }
+
+val exp1 = new Experiment {
+  //.. your configuration
+}
+
+val exp2 = new Experiment {
+  //.. your configuration
+}
+
+//Call multiple experiments:
+execute(exp1,exp2)
 }}}
+
+== ** General configuration ** ==
