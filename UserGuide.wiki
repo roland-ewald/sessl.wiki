@@ -2,7 +2,7 @@
 
 == **The Basics** ==
 
-SESSL comes as a set of {{{jar}}} files, which you need to include into the classpath of your project. Most of the time, you will just need two of them: 
+SESSL comes as a set of {{{jar}}} files, which you need to include into the classpath of your project. Most of the time, you will just need two of them: the first  is the {{{sessl-X.Y.jar}}} file, which contains the core of SESSL. As a second file, you need to include a so-called //binding// that lets you use SESSL with a specific simulation system. The following examples rely on the SESSL binding for [[http://jamesii.org¦JAMES II]], which is provided by the {{{sessl-james-X.Y.jar}}} file
 
 {{{
 #!scala
