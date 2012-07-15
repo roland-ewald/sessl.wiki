@@ -1,1 +1,5 @@
-= **DeveloperGuide** =
+= **Developer Guide** =
+
+* [[http://maven.apache.org|Maven 3]] is used as a built system. If you want to contribute a new binding, ....
+
+* In general, the recommendations of the [[http://docs.scala-lang.org/style|Scala Style Guide]] should be followed (this is not always the case yet, but when in doubt default to the recommendations given there).
