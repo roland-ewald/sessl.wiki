@@ -107,19 +107,20 @@ For more details, see the [[DeveloperGuide|Developer Guide]].
 The development of this tool was supported by the DFG (German Research Foundation) via the [[http://diemosiris.de|research training group 1387 (dIEM oSiRiS)]] and the [[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|ALeSiA]] research project (grant //[[http://gepris.dfg.de/gepris/OCTOPUS/?module=gepris&task=showDetail&context=projekt&id=213221189|EW 127/1-1]]//, also see [[https://plus.google.com/u/0/101844506930850996299|here]]). The work on both projects was carried out in the [[http://wwwmosi.informatik.uni-rostock.de/mosi|Modeling & Simulation research group]] at the [[http://www.informatik.uni-rostock.de|Institute for Computer Science]] of the [[http://www.uni-rostock.de|University of Rostock]].
 
 [[http://www.dfg.de|{{images/dfg-logo.jpg|DFG}}]]
-
-<<float left>>
-[[http://www.informatik.uni-rostock.de|{{images/ifi-logo.png|Institute of Computer Science @ University of Rostock}}]]
-<</float>>
-<<float right>>
 [[http://www.uni-rostock.de|{{images/unirostock-logo.png|University of Rostock}}]]
+
+[[http://www.informatik.uni-rostock.de|{{images/ifi-logo.png|Institute of Computer Science @ University of Rostock}}]]
+[[http://wwwmosi.informatik.uni-rostock.de/mosi|{{images/mosi-logo.png|Modeling & Simulation Research Group @ University of Rostock}}]]
+
+[[http://www.diemosiris.de|{{images/diemosiris-logo.png|Research Training Group dIEM oSiRiS}}]]
+[[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|{{images/alesia-logo.jpg|ALeSiA project}}]]
+
+<<float left>>
+<</float>>
+<<float right>>
 <</float>>
 
 <<float left>>
-[[http://wwwmosi.informatik.uni-rostock.de/mosi|{{images/mosi-logo.png|Modeling & Simulation Research Group @ University of Rostock}}]]
 <</float>>
 <<float right>>
-[[http://www.diemosiris.de|{{images/diemosiris-logo.png|Research Training Group dIEM oSiRiS}}]]
 <</float>>
-
-[[http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667|{{images/alesia-logo.jpg|ALeSiA project}}]]
