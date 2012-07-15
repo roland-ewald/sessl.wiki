@@ -51,13 +51,13 @@ Simply download the latest release and add the JAR files to your project. This a
 
 === **Using Maven** ===
 
-If you use Maven, you can simply add dependencies to {{{sessl-james}}}, {{{sessl-omnetpp}}}, or {{{sessl-sbmlsim}}} to your {{{pom.xml}}} like this:
+If you use Maven, you can simply add dependencies to {{{sessl}}} (or {{{sessl-james}}}, {{{sessl-omnetpp}}}, {{{sessl-sbmlsim}}} etc.) to your {{{pom.xml}}} like this:
 
 {{{
 #!xml
 <dependency>
   <groupId>org.sessl</groupId>
-  <artifactId>sessl</artifactId>
+  <artifactId>sessl</artifactId> <!-- Change to desired binding -->
   <version>0.7</version> <!-- Use current version here-->
 </dependency>
 }}}
