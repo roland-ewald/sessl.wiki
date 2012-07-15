@@ -48,7 +48,7 @@ Which of these features are available depends on the binding to a concrete simul
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
 * [[http://omnetpp.org|OMNeT++]] (requires separate installation of OMNeT++ 4.2)
 
-If you want to use SESSL with another simulation system, [[mailto:roland.ewald@acm.org|contact me]] --- developing a new binding is usually straightfoward.
+If you want to use SESSL with another simulation system, [[mailto:roland.ewald@acm.org|just get in touch]] --- developing a new binding is usually straightfoward (also see the [[DeveloperGuide|Developer Guide]]).
 The functionality available depends on the binding that is used. (So far, the JAMES II binding is the most powerful one.)
 
 == **Installation** ==
