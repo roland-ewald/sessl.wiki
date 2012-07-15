@@ -4,20 +4,22 @@
 * SESSL is implemented in [[http://scala-lang.org|Scala]], hence it is fully compatible with Java.
 * SESSL experiments are reproducible and easy to specify.
 
-A simple SESSL experiment looks like this:
+**Executing a simple SESSL experiment** looks like this:
 
 {{{
 #!scala
 execute{
   new Experiment {
-    model = "./TestModel.sr"
-    stopTime = 100
-    scan("x" <~ Range(1,1,10))
+    model = "my.model"
+    stopTime = AfterWallClockTime(seconds = 3) or AfterSimSteps(100)
+    scan("x" <~ Range(1,1,10), "y" <~ Range(2,2,20))
+	replications = 10
   }
 }
 }}}
 
-This experiment simulates the model {{{TestModel.sr}}} for the simulation interval {{{[0,100]}}} ten times, where its model variable {{{x}}} is varied from 1,...,10.
+This sample experiment simulates the model stored in {{{my.model}}} until the execution time exceeds {{{3 seconds}}} or until a simulation time of {{{100}}} is reached.
+The model parameters {{{x}}} and {{{y}}} are iterated over {{{1,2,...,10}}} and {{{2,4,...,20}}}, respectively, so that **1000 simulation runs** are carried out overall: each of the 100 model configurations {{{(x,y) = (1,2), (1,4), ..., (1,20), (2,2), (2,4), ... (10,20)}}} is replicated {{{10}}} times.
 
 == **Features** ==
 
