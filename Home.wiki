@@ -47,26 +47,40 @@ The functionality available depends on the binding that is used. (So far, the JA
 
 == **Installation** ==
 
-Simply download the latest release and add the JAR files to your project.
+Simply download the latest release and add the JAR files to your project. This assumes that use already have [[http://scala-lang.org|Scala]] (version 2.9.2) installed.
 
-If you use **Maven**, you can simply add dependencies to {{{sessl-james}}}, {{{sessl-omnetpp}}}, or {{{sessl-sbmlsim}}} to your {{{pom.xml}}} like this:
+=== **Using Maven** ===
+
+If you use Maven, you can simply add dependencies to {{{sessl-james}}}, {{{sessl-omnetpp}}}, or {{{sessl-sbmlsim}}} to your {{{pom.xml}}} like this:
 
 {{{
 #!xml
 <dependency>
-<groupId>org.sessl</groupId>
-<artifactId>sessl-james</artifactId>
-<version>0.7</version> //use most current version here
+  <groupId>org.sessl</groupId>
+  <artifactId>sessl</artifactId>
+  <version>0.7</version> //use most current version here
 </dependency>
 }}}
 
-and also add the repository:
+The SESSL artifacts and their dependencies are available via a public repository, which you also need to add:
+
 {{{
 #!xml
-<repository>
-<id>sessl-repo</id>
-<url>http://sessl.org/maven</url>
-</repository>
+<repositories>
+  <!-- Hosts all SESSL artifacts and their dependencies - except Scala... -->
+  <repository>
+    <id>sessl-repo</id>
+    <name>sessl-repo</name>
+    <url>http://sessl.org/maven</url>
+  </repository>
+  <!-- ... so you need to include the Scala repository as well -->
+  <repository>
+    <id>scala-tools.org</id>
+    <name>Scala-tools Maven2 Repository</name>
+    <url>http://scala-tools.org/repo-releases</url>
+  </repository> 
+  <!-- ... -->
+</repositories>
 }}}
 
 
