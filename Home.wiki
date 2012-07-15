@@ -36,8 +36,8 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 * **Runtime performance analysis**
 * **Complex replication and simulation stopping conditions**
 * **Algorithm configuration** (RNGs, simulators, etc.)
-* **Automatic algorithm selection** (if supported by simulation system)
-* **Simulation-based optimization** (implementations of the interface are not released yet)
+* **Automatic algorithm selection**
+* **Simulation-based optimization** (implementations of this aspect are not released yet)
 
 Which of these features are available depends on the binding to a concrete simulation system.
 
@@ -96,5 +96,8 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 == **How to contribute** ==
 
+Please use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]] for feature requests and bug reports.
+
 Contributions, particularly regarding bindings for other simulation systems, are always welcome.
-For more details, see the [[DeveloperGuide|Developer Guide]].	
+
+For more details, see the [[DeveloperGuide|Developer Guide]].
