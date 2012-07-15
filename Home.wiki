@@ -4,17 +4,66 @@
 * SESSL is implemented in [[http://scala-lang.org|Scala]], hence it is fully compatible with Java.
 * SESSL experiments are reproducible and easy to specify.
 
+A simple SESSL experiment looks like this:
+
+{{{
+#!scala
+execute{
+    new Experiment {
+		model = "./TestModel.sr"
+        stopTime = 100
+        scan("x" <~ Range(1,1,10))
+    }
+}
+}}}
+
+This experiment simulates the model {{TestModel.sr}} for the simulation interval {{[0,100]}} ten times, where its model variable {{x}} is varied from 1,...,10.
+
 == **Features** ==
+
+SESSL supports:
+
+* Multi-dimensional parameter scans
+* Result storage
+* Output aggregation
+* Report generation
+* Configuration of relevant algorithms (RNGs, simulators, etc.)
+* Runtime performance analysis
+* Complex replication and simulation stopping conditions
+* Simulation-based optimization (not released yet)
 
 Currently, bindings are available for:
 
 * [[http://jamesii.org|JAMES II]]
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
-* [[http://omnetpp.org|OMNeT++]] (experimental)
+* [[http://omnetpp.org|OMNeT++]] (requires separate installation of OMNeT++ 4.2)
 
 If you want to use SESSL with another simulation system, [[mailto:roland.ewald@acm.org|contact me]] --- developing a new binding is usually straightfoward.
+The functionality available depends on the binding that is used. (So far, the JAMES II binding is the most powerful one.)
 
 == **Installation** ==
+
+Simply download the ZIP file, extract it, and add the JAR files to your project.
+Alternatively, you may add dependencies to {{sessl-james}}, {{sessl-omnetpp}}, or {{sessl-sbmlsim}} to your Maven configuration like this:
+
+{{{
+#!xml
+<dependency>
+<groupId>org.sessl</groupId>
+<artifactId>sessl-james</artifactId>
+<version>0.7</version> //use most current version here
+</dependency>
+}}}
+
+and also add the repository:
+{{{
+#!xml
+<repository>
+<id>sessl-repo</id>
+<url>http://sessl.org/maven</url>
+</repository>
+}}}
+
 
 == **Documentation** ==
 
@@ -23,4 +72,5 @@ If you want to use SESSL with another simulation system, [[mailto:roland.ewald@a
 
 == **How to contribute** ==
 
-For more details, see the [[DeveloperGuide|Developer Guide]].
+Any contributions, particularly regarding bindings for other simulation systems, are very welcome.
+For more details, see the [[DeveloperGuide|Developer Guide]].	
