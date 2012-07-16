@@ -99,20 +99,24 @@ The configuration of {{{replicationCondition}}} works similarly.
 
 == **Parameter Scans** ==
 
-The function {{{scan}}} is used to conduct parameter scans.
+The function {{{scan}}} is used to specify parameter scans. It can be called multiple times, each time specifying a parameter name and a sequence of values over which this model parameter shall be iterated. For example, the following code specifies that three different model setups shall be simulated in the experiment, one with {{{y}}} set to {{{2}}}, one with {{{y}}} set to {{{3}}}, and one with {{{y}}} set to {{{4}}}:
 
 {{{
 #!scala
-import sessl._
-import sessl.james._
+//...
+scan("y" <~ (2,3,4))
+//...
+}}}
 
-execute{
-  new Experiment {
-    //...
-    scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
-    scan("a" <~ Range(10,10,100))
-  }
-}
+{{{
+#!scala
+scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
+}}}
+
+{{{
+#!scala
+scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
+scan("a" <~ Range(10,10,100))
 }}}
 
 == **Event Handling** ==
