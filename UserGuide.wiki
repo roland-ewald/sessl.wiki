@@ -42,7 +42,10 @@ val exp2 = new Experiment {
 execute(exp1,exp2)
 }}}
 
-== ** General Experiment Configuration ** ==
+== ** A Simple Experiment ** ==
+
+Experiments are specified within a {{{new Experiment}}} block. //(Technically speaking, you instantiate an anonymous sub-class of the {{{Experiment}}} class, which is provided by the binding you use, and your specification statements are its constructor.//).
+A simple experiment would look like this:
 
 {{{
 #!scala
@@ -52,6 +55,7 @@ import sessl.james._
 execute{
   new Experiment {
     model = "./model.sr"
+    stopCondition = AfterSimTime(1)
   }
 }
 }}}
