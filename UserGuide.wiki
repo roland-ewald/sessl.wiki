@@ -99,7 +99,21 @@ The configuration of {{{replicationCondition}}} works similarly.
 
 == **Parameter Scans** ==
 
-As
+The function {{{scan}}} is used to conduct parameter scans.
+
+{{{
+#!scala
+import sessl._
+import sessl.james._
+
+execute{
+  new Experiment {
+    //...
+    scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
+    scan("a" <~ Range(10,10,100))
+  }
+}
+}}}
 
 == **Event Handling** ==
 
@@ -110,5 +124,3 @@ As
 == **Reporting** ==
 
 == **Performance Analysis** ==
-
-== **Scripting** ==
