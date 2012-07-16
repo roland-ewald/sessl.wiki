@@ -293,7 +293,7 @@ If result storage is not yet supported by the SESSL binding you are using, and y
 
 == **Reporting** ==
 
-Result reporting is currently only supported by the SESSL binding for JAMES II, but fortunately this can be used
+Result reporting is currently only supported by the SESSL binding for JAMES II, but fortunately this can be mixed into //any other// SESSL experiment.
 
 {{{
 #!scala
@@ -318,7 +318,8 @@ new Experiment with Observation with Report {
     results => {
       reportSection("My Sample Section") {
         reportSection("A Subsection") {
-          scatterPlot(results ~ ("x"), results ~ ("y"))(yLabel = "sessl-label for y-axis", caption = "This is a sessl figure.")
+          scatterPlot(results ~ ("x"), 
+            results ~ ("y"))(yLabel = "sessl-label for y-axis", caption = "This is a sessl figure.")
         }
         reportSection("Another Subsection") {
           histogram(results ~ ("x"))(title = "A fancy histogram.")
