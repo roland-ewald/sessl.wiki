@@ -248,6 +248,8 @@ lets us observe the model variable {{{output1}}} and access it as {{{x}}} in the
 #!scala
 new Experiment with Observation {
   //...
+  observe("x" ~ "output1")
+  //...
   withRunResult {
     result => {
       println("Last x-value:" + result("x"))
@@ -260,17 +262,19 @@ new Experiment with Observation {
   withExperimentResult {
     result => {
       println("Overall variance of last x-values:" + result.variance("x"))
-      println("Variance on subset:" + result.having("parameter" <~ 10).variance("x"))
+      println("Variance of last x-values for all replications where model parameter 'parameter' had been set to 10:" + result.having("parameter" <~ 10).variance("x"))
     }
   }
 }
 }}}
 
-
+Note that the names of these event handlers are different from those discussed in a prior section ({{{afterRun(...)}}} and so on); this is because experiment aspects that yield some data (like {{{Observation}}}) may define their own event handlers. This allows them to pass specific {{{result}}} objects into the event handlers, which provide helper functions and thus easy access to the recorded data (as in the sample code above).
 
 == **Result Storage** ==
 
+If the d
 
+If result storage is not yet supported by the SESSL binding you are using, and you need relatively few data (<< 1 GB), you may consider using result reporting instead.
 
 == **Reporting** ==
 
