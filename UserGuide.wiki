@@ -194,7 +194,18 @@ The above event handlers take arbitrary functions to react on each of the events
 
 Also note that the result objects are //nested//, e.g. it is possible to access run and replication results via the {{{result}}} object passed into an  {{{afterExperiment}}} event handling function.
 
-== **Observation** ==
+== **Observing Simulation Output** ==
+
+Simulation output is not automatically collected, as this may severely slow down the execution and is not always necessary. To observe any output, you need to use Scala traits (which are [[https://en.wikipedia.org/wiki/Mixin|mixins]]).
+
+The same mechanism generally used in SESSL whenever a certain simulation experiment //aspect// needs to be configured. The traits are provided by the binding to the simulation system, so that a systems (or its SESSL binding) do need to offer support //all// configuration aspects. In JAMES II, for example, {{Observation}} currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. (Other formalisms are included on demand - just use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]]).
+
+Configuring a simulation experiment to observe certain variables can be done as follows:
+
+{{{
+#!scala
+
+}}}
 
 == **Result Storage** ==
 
