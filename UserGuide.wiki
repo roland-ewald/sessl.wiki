@@ -55,12 +55,18 @@ import sessl.james._
 execute{
   new Experiment {
     model = "./model.sr"
-    stopCondition = AfterSimTime(1)
+    stopTime = 100
+    replications = 2
   }
 }
 }}}
 
-This experiment simulate the model stored in file {{{model.sr}}} in the working directory, and stops after a simulation time of {{{1}}} time unit (e.g., seconds or hours, depends on the time scale used by the simulator).
+This experiment simulates the model stored in file {{{model.sr}}} (in the working directory), and stops after a simulation time of {{{100}}} time units (e.g., seconds or hours, depends on the time scale used by the simulator). After the first run has finished, the simulation is repeated once more, i.e. {{2}} replications are conducted.
+
+{{{
+#!scala
+    stopCondition = AfterSimTime(100)
+}}}
 
 == **Parameter Scans** ==
 
