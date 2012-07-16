@@ -63,7 +63,7 @@ execute{
 
 This experiment simulates the model stored in file {{{model.sr}}} (in the working directory), and stops after a simulation time of {{{100}}} time units (e.g., seconds or hours, depends on the time scale used by the simulator). After the first run has finished, the simulation is repeated once more, i.e. {{{2}}} replications are conducted.
 
-== **Replication and Stopping Conditions** ==
+== **Replication and Stop Conditions** ==
 
 Of course, more complex conditions are sometimes needed to determine when to stop a simulation or when to stop replicating. To do so, one may specify the {{{stopCondition}}} and {{{replicationCondition}}}, respectively. Depending on the possible stop conditions supported by your simulation system, stopping conditions could be specified as follows:
 
