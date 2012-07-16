@@ -199,15 +199,16 @@ new Experiment {
 }
 }}}
 
-The above event handlers take arbitrary functions to react on each of the events, and also lend access to the current results (the '{{{results}}}' before the {{{=>}}} refers to the single argument of these function literals). Arbitrarily many event handlers can be specified. Please note that the run IDs are specific to the simulation system that is used, which allows to link the results back to other output the simulation system may produce.
+The above event handlers take arbitrary functions to react on each of the events, and also lend access to the current results (the {{{results}}} before the {{{=>}}} refers to the single argument of these function literals). Arbitrarily many event handlers can be specified. Please note that the run IDs are specific to the simulation system that is used, which allows to link the results back to other output the simulation system may produce.
 
 Also note that the result objects are //nested//, e.g. it is possible to access run and replication results via the {{{result}}} object passed into an  {{{afterExperiment}}} event handling function.
 
 == **Observing Simulation Output** ==
 
 Simulation output is not automatically collected, as this may severely slow down the execution and is not always necessary. To observe any output, you need to use Scala traits (which are [[https://en.wikipedia.org/wiki/Mixin|mixins]]).
-
-The same mechanism generally used in SESSL whenever a certain simulation experiment //aspect// needs to be configured. The traits are provided by the binding to the simulation system, so that a systems (or its SESSL binding) do need to offer support //all// configuration aspects. In JAMES II, for example, {{Observation}} currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. (Other formalisms are included on demand - just use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]]).
+This mechanism is used in SESSL whenever a certain simulation experiment //aspect// should be configured, which is not always relevant. 
+These traits are provided by the binding to the simulation system, so that a systems (or its SESSL binding) do need to offer support for //all// aspects of simulation systems. 
+In JAMES II, for example, {{{Observation}}} currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. (other formalisms will be supported on demand - just use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]]).
 
 Configuring a simulation experiment to observe certain variables can be done as follows:
 
@@ -218,17 +219,63 @@ new Experiment with Observation {
   stopTime = 1.0
   replications = 10
   scan("parameter" <~ (10, 15))
-  observe("x" ~ "output1", "output2")
+  observe("output1", "output2")
   observeAt(range(.0, .1, .9))
 }
 }}}
 
+This experiment simulates the model in {{{mymodel.sr}}} twenty times ({{{2}}} variable assignments (for {{{parameter}}}) * {{{10}}} replications = 20), until a simulation time of {{{1.0}}} is reached. The last two lines configure the observation, but this only compiles when {{{Observation}}} is mixed in (via {{{with Observation}}} in the first line).
+
+The function {{{observe}}} defines that values from the model variables {{{output1}}} and {{{output2}}} shall be observed. The function {{{observeAt}}} defines at which points in simulation time the model variables shall be observed. Here, you can either use the {{{range}}} function to observe data at equidistant time points, or you call it with a list of explicit time points, like
+
+{{{
+#!scala
+observeAt(.0, .2, .5, .9)
+}}}
+
+which would observe only four instead of ten variable values. In the original experiment, ten values are observed for each of the two variables and foreach run, i.e. overall 10 * 2 * 20 = 400 data points are observed.
+
+To access make accessing the results easier, SESSL allows you to //bind// the output to new names used throughout the experiment. For example,
+
+{{{
+#!scala
+observe("x" ~ "output1")
+}}}
+
+lets us observe the model variable {{{output1}}} and access it as {{{x}}} in the event handlers, as shown below:
+
+{{{
+#!scala
+new Experiment with Observation {
+  //...
+  withRunResult {
+    result => {
+      println("Last x-value:" + result("x"))
+      println("Trajectory of x-values" + result~"x")
+    }
+  }
+  withReplicationsResult {
+    result => println("Last x-values of all replications:" + result("x"))
+  }
+  withExperimentResult {
+    result => {
+      println("Overall variance of last x-values:" + result.variance("x"))
+      println("Variance on subset:" + result.having("parameter" <~ 10).variance("x"))
+    }
+  }
+}
+}}}
+
+
+
 == **Result Storage** ==
+
+
 
 == **Reporting** ==
 
-== **Performance Analysis** ==
+
 
 == **More Examples** ==
 
-More examples can be found in the test code of the bindings, see the packages {{{tests.sessl.*}}}.
+This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the test code of the bindings, see the packages {{{tests.sessl.*}}}.
