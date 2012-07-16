@@ -37,7 +37,6 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 * **Runtime performance analysis**
 * **Complex replication and simulation stopping conditions**
 * **Algorithm configuration** (RNGs, simulators, etc.)
-* **Automatic algorithm selection**
 * **Simulation-based optimization** (implementations of this aspect are not released yet)
 
 Which of these features are available depends on the binding to a concrete simulation system.
