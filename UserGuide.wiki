@@ -59,3 +59,19 @@ execute{
   }
 }
 }}}
+
+This experiment simulate the model stored in file {{{model.sr}}} in the working directory, and stops after a simulation time of {{{1}}} time unit (e.g., seconds or hours, depends on the time scale used by the simulator).
+
+== **Parameter Scans** ==
+
+== **Observation** ==
+
+== **Result Storage** ==
+
+== **Event Handling** ==
+
+== **Reporting** ==
+
+== **Performance Analysis** ==
+
+== **Scripting** ==
