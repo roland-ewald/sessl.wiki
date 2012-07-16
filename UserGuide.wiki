@@ -104,8 +104,10 @@ The function {{{scan}}} is used to specify parameter scans. It can be called mul
 {{{
 #!scala
 //...
-scan("y" <~ (2,3,4))
-//...
+new Experiment {
+  //...
+  scan("y" <~ (2,3,4))
+}
 }}}
 
 Of course, multiple parameters can be given:
@@ -115,10 +117,10 @@ Of course, multiple parameters can be given:
 scan("x" <~ range(1,1,10), "y" <~ (2,4,7))
 }}}
 
-The function {{{range(from,step,to)}}} generates a range of values, in the above example {{{range(1,1,10)}}} generates the values {{{1, 2, ..., 10}}}.
-It function very similar to the built-in {{{Range}}} object in Scala, which can be used as well (beware of the differing parameter order, i.e. it is {{{range(1,1,10)}}} is equivalent to {{{Range(1,10,1)}}}).
+The function {{{range(from,stepsize,to)}}} generates a range of values. For example, {{{range(1,1,10)}}} generates the values {{{1, 2, ..., 10}}}.
+It is very similar to the built-in {{{Range}}} object in Scala, which can be used as well (beware of the differing parameter order, i.e.  {{{range(1,1,10)}}} is equivalent to {{{Range(1,10,1)}}}).
 
-The example above also declares values for the variable {{{y}}}, so it defines a full-factorial experiment on both variables, i.e. each possible combination of {{{x}}} and {{{y}}} value is simulated:
+The example above also declares values for the variable {{{y}}}. Hence, it defines a full-factorial experiment on both variables, i.e. each possible combination of {{{x}}} and {{{y}}} values are simulated:
 
 * {{{x = 1, y = 2}}}
 * {{{x = 1, y = 4}}}
@@ -127,17 +129,44 @@ The example above also declares values for the variable {{{y}}}, so it defines a
 * ...
 * {{{x = 10, y = 7}}}
 
+Instead of generating all possible combinations of variable values, the following call to {{{scan}}} uses the {{{and}}} function to restrict {{{y}}} and {{{z}}} value combinations to single pairs, determined by the order of the values:
 
 {{{
 #!scala
 scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
 }}}
+
+It therefore generates the following value combinations:
+
+* {{{x = 1, y = 2, z = "one"}}}
+* {{{x = 1, y = 3, z = "two"}}}
+* {{{x = 1, y = 4, z = "three"}}}
+* {{{x = 2, y = 2, z = "one"}}}
+* ...
+* {{{x = 10, y = 4, z = "three"}}}
+
+Note that //multiple// variables can be combined via {{{and}}}, and that {{{scan}}} can also be called multiple times. Additional calls to {{{scan}}} are interpreted as full-factorial combinations; for example
 
 {{{
 #!scala
 scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
 scan("a" <~ Range(10,10,100))
 }}}
+
+generates the combinations (10 * 3 * 10 = 300 overall):
+
+* {{{x = 1, y = 2, z = "one", a = 10}}}
+* {{{x = 1, y = 2, z = "one", a = 20}}}
+* ...
+* {{{x = 1, y = 2, z = "one", a = 100}}}
+* {{{x = 1, y = 3, z = "two", a = 10}}}
+* ...
+* {{{x = 1, y = 4, z = "three", a = 100}}}
+* ...
+* {{{x = 2, y = 2, z = "one", a = 10}}}
+* ...
+* {{{x = 10, y = 4, z = "three", a = 100}}}
+
 
 == **Event Handling** ==
 
