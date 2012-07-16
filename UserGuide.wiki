@@ -262,7 +262,9 @@ new Experiment with Observation {
   withExperimentResult {
     result => {
       println("Overall variance of last x-values:" + result.variance("x"))
-      println("Variance of last x-values for all replications where model parameter 'parameter' had been set to 10:" + result.having("parameter" <~ 10).variance("x"))
+      println("Variance of last x-values for all replications where" +
+              "model parameter 'parameter' had been set to 10:" + 
+              result.having("parameter" <~ 10).variance("x"))
     }
   }
 }
@@ -272,7 +274,20 @@ Note that the names of these event handlers are different from those discussed i
 
 == **Result Storage** ==
 
-If the d
+If the data shall not only be observed but also stored, you can use the {{{DataSink}}} trait to configure this:
+
+{{{
+#!scala
+
+execute {
+  new Experiment with Observation with DataSink {
+    //...
+    dataSink = MySQLDataSink(schema = "myresults")
+  }
+}
+}}}
+
+The trait {{{DataSink}}} allows to configure a data sink via {{{dataSink = ...}}}, but //which kind// of data sink is available depends on your simulation system. In the above example, the JAMES II data sink for [[http://mysql.com|MySQL]] is configured to write the data to a schema {{{myresults}}}; user name, password, and server URL are not given and hence set to default values.
 
 If result storage is not yet supported by the SESSL binding you are using, and you need relatively few data (<< 1 GB), you may consider using result reporting instead.
 
@@ -282,4 +297,4 @@ If result storage is not yet supported by the SESSL binding you are using, and y
 
 == **More Examples** ==
 
-This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the test code of the bindings, see the packages {{{tests.sessl.*}}}.
+This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [[https://bitbucket.org/roland_ewald/sessl/src|test code]] of the bindings, see the packages {{{tests.sessl.*}}}.
