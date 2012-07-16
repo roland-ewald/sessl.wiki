@@ -65,7 +65,7 @@ This experiment simulates the model stored in file {{{model.sr}}} (in the workin
 
 == **Replication and Stopping Conditions** ==
 
-Of course, more complex conditions are sometimes needed to determine when to stop a simulation or when to stop replicating. To do so, one may specify the {{{stopCondition}}} and {{{replicationCondition}}}, respectively:
+Of course, more complex conditions are sometimes needed to determine when to stop a simulation or when to stop replicating. To do so, one may specify the {{{stopCondition}}} and {{{replicationCondition}}}, respectively. Depending on the possible stop conditions supported by your simulation system, stopping conditions could be specified as follows:
 
 {{{
 #!scala
@@ -74,17 +74,28 @@ import sessl.james._
 
 execute{
   new Experiment {
-    //...
+    
+	//...
+	
+	//Stop after 100 time units simulation time:
     stopCondition = AfterSimTime(100)
-	//or:
-	stopCondition = AfterSimSteps(10000) or AfterWallClockTime(seconds = 3)
-	//or:
-	stopCondition = AfterSimSteps(10000) and AfterWallClockTime(seconds = 3)
-	//or:
-	stopCondition = (AfterSimSteps(10000) and AfterSimTime(100)) or AfterWallClockTime(seconds = 3)
+    
+	//Stop after either 10000 simulation steps or 3s wall-clock time have passed
+    stopCondition = AfterSimSteps(10000) or AfterWallClockTime(seconds = 3)
+    
+	//Stop only after (at least) 10000 steps have been simulated *and* 3s wall-clock time passed
+    stopCondition = AfterSimSteps(10000) and AfterWallClockTime(seconds = 3)
+	
+    //... and so on:
+    stopCondition = (AfterSimSteps(10000) and AfterSimTime(100)) or AfterWallClockTime(seconds = 3)
   }
 }
 }}}
+
+The logical expressions for stop conditions can be arbitrarily complex, but can only be set **__once__** in an experiment (i.e., the above example is not valid, as stopCondition is assigned four times).
+Note that {{{and}}} and {{{or}}} are //functions//, i.e. operator precendence would not be as expected in the last example without putting the expression with the {{{and}}} function into parentheses. Therefore, it is advisable to explicitly put parentheses into all more complex conditions that are joined with {{{and}}} and {{{or}}}.
+
+The configuration of {{{replicationCondition}}}) works similarly.
 
 == **Parameter Scans** ==
 
