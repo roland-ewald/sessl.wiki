@@ -28,7 +28,7 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 
 == **Features** ==
 
-* **Multi-dimensional parameter scans**
+* **Parameter scans**
 * **Result storage**
 * **Output aggregation**
 * **Report generation**

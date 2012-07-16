@@ -108,6 +108,26 @@ scan("y" <~ (2,3,4))
 //...
 }}}
 
+Of course, multiple parameters can be given:
+
+{{{
+#!scala
+scan("x" <~ range(1,1,10), "y" <~ (2,4,7))
+}}}
+
+The function {{{range(from,step,to)}}} generates a range of values, in the above example {{{range(1,1,10)}}} generates the values {{{1, 2, ..., 10}}}.
+It function very similar to the built-in {{{Range}}} object in Scala, which can be used as well (beware of the differing parameter order, i.e. it is {{{range(1,1,10)}}} is equivalent to {{{Range(1,10,1)}}}).
+
+The example above also declares values for the variable {{{y}}}, so it defines a full-factorial experiment on both variables, i.e. each possible combination of {{{x}}} and {{{y}}} value is simulated:
+
+* {{{x = 1, y = 2}}}
+* {{{x = 1, y = 4}}}
+* {{{x = 1, y = 7}}}
+* {{{x = 2, y = 2}}}
+* ...
+* {{{x = 10, y = 7}}}
+
+
 {{{
 #!scala
 scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
