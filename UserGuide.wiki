@@ -341,3 +341,5 @@ Report generation in JAMES II relies on the [[http://www.r-project.org|R]] progr
 == **Parallel Execution, Algorithm Configuration, Performance Analysis...** ==
 
 This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [[https://bitbucket.org/roland_ewald/sessl/src|test code]] of the bindings, see the packages {{{tests.sessl.*}}}.
+
+If you have any more specific questions or need help, [[mailto:roland.ewald@acm.org|just write a  mail]].
