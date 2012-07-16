@@ -153,7 +153,7 @@ scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
 scan("a" <~ Range(10,10,100))
 }}}
 
-generates the combinations (10 * 3 * 10 = 300 overall):
+generates these combinations (10 * 3 * 10 = 300 overall):
 
 * {{{x = 1, y = 2, z = "one", a = 10}}}
 * {{{x = 1, y = 2, z = "one", a = 20}}}
@@ -167,8 +167,30 @@ generates the combinations (10 * 3 * 10 = 300 overall):
 * ...
 * {{{x = 10, y = 4, z = "three", a = 100}}}
 
+Strings, integers, and floating point numbers are supported as variable types. 
 
 == **Event Handling** ==
+
+Since both the number of value combinations (also called //variable assignments// in SESSL) and the number of replications can be quite large, SESSL allows you to react whenever a simulation run is finished, or the replications to be simulated for a certain variable assignment are finished, or the whole experiment is finished. 
+
+Event handling code can be added as follows:
+
+{{{
+#!scala
+new Experiment {
+  afterRun {
+    result => println("Run with ID " + result.id + " is finished.")
+  }
+  afterReplications {
+    result => println("Replications with ID " + result.id + " are finished.")
+  }
+  afterExperiment {
+    result => println("Experiment finished.")
+  }
+}
+}}}
+
+
 
 == **Observation** ==
 
@@ -177,3 +199,7 @@ generates the combinations (10 * 3 * 10 = 300 overall):
 == **Reporting** ==
 
 == **Performance Analysis** ==
+
+== **More Examples** ==
+
+More examples can be found in the test code of the bindings, see the packages {{{tests.sessl.*}}}.
