@@ -93,9 +93,18 @@ execute{
 }}}
 
 The logical expressions for stop conditions can be arbitrarily complex, but can only be set **__once__** in an experiment (i.e., the above example is not valid, as stopCondition is assigned four times).
-Note that {{{and}}} and {{{or}}} are //functions//, i.e. operator precendence would not be as expected in the last example without putting the expression with the {{{and}}} function into parentheses. Therefore, it is advisable to explicitly put parentheses into all more complex conditions that are joined with {{{and}}} and {{{or}}}.
+Note that {{{and}}} and {{{or}}} are //functions//, i.e. operator precendence would not be as expected in the last example without putting the expression with the {{{and}}} function into parentheses. Therefore, it is advisable to explicitly put parentheses into all more complex conditions that are joined with {{{and}}} and {{{or}}}. The configuration of {{{replicationCondition}}} works similarly.
 
-The configuration of {{{replicationCondition}}} works similarly.
+In case you want to set a certain model parameter, e.g. {{{x}}} to a specified value for the //whole// experiment (in this case {{{42}}}), you can do so as follows:
+{{{
+#!scala
+new Experiment {
+  //...
+  set("x" <~ 42)
+}
+}}}
+
+The next section describes how to specify values for model parameters that shall be varied throughout the experiment.
 
 == **Parameter Scans** ==
 
@@ -204,7 +213,14 @@ Configuring a simulation experiment to observe certain variables can be done as 
 
 {{{
 #!scala
-
+new Experiment with Observation {
+  model = "mymodel.sr"
+  stopTime = 1.0
+  replications = 10
+  scan("parameter" <~ (10, 15))
+  observe("x" ~ "output1", "output2")
+  observeAt(range(.0, .1, .9))
+}
 }}}
 
 == **Result Storage** ==
