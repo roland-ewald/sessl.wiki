@@ -197,7 +197,7 @@ new Experiment {
 }
 }}}
 
-The above event handlers take arbitrary functions to react on each of the events, and also lend access to the current results (the {{{results}}} before the {{{=>}}} refers to the single argument of these function literals). Arbitrarily many event handlers can be specified. Please note that the run IDs are specific to the simulation system that is used, which allows to link the results back to other output the simulation system may produce.
+The above event handlers take arbitrary functions to react on each of the events, and also lend access to the current results (the {{{results}}} before the {{{=>}}} refers to the single argument of these function literals). Arbitrarily many event handlers can be specified. Please note that the IDs of individual simulation runs are specific to the given simulation system, which allows to link the results back to other output the simulation system may produce.
 
 Also note that the result objects are //nested//, e.g. it is possible to access run and replication results via the {{{result}}} object passed into an  {{{afterExperiment}}} event handling function (see section on reporting).
 
@@ -205,8 +205,8 @@ Also note that the result objects are //nested//, e.g. it is possible to access 
 
 Simulation output is not automatically collected, as this may severely slow down the execution and is not always necessary. To observe any output, you need to use Scala traits (which are [[https://en.wikipedia.org/wiki/Mixin|mixins]]).
 This mechanism is used in SESSL whenever a certain simulation experiment //aspect// should be configured, i.e. a certain facet of the experiment execution that is not always relevant. 
-These traits are provided by the binding to the simulation system, so that a systems (or its SESSL binding) do need to offer support for //all// aspects of simulation systems. 
-In JAMES II, for example, {{{Observation}}} currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. (other formalisms will be supported on demand - just use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]]).
+The SESSL traits are provided by the binding to the simulation system, so that a system (or its SESSL binding) does not need to offer support for //all// aspects of simulation systems. 
+In JAMES II, for example, {{{Observation}}} currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. //(Other formalisms will be supported on demand - just use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]].)//
 
 Configuring a simulation experiment to observe certain variables can be done as follows:
 
@@ -222,7 +222,7 @@ new Experiment with Observation {
 }
 }}}
 
-This experiment simulates the model in {{{mymodel.sr}}} twenty times (2 variable assignments (for {{{parameter}}}) * {{{10}}} replications = 20), until a simulation time of {{{1.0}}} is reached. The last two lines configure the observation, but this only compiles when {{{Observation}}} is mixed in (via {{{with Observation}}} in the first line).
+This experiment simulates the model in {{{mymodel.sr}}} twenty times (2 variable assignments (for {{{parameter}}}) * {{{10}}} replications = 20), until a simulation time of {{{1.0}}} is reached. The last two lines configure the observation, but this only compiles when {{{Observation}}} is mixed in (via {{{with Observation}}} in the first line). 
 
 The function {{{observe}}} defines that values from the model variables {{{output1}}} and {{{output2}}} shall be observed. The function {{{observeAt}}} defines at which points in simulation time the model variables shall be observed. Here, you can either use the {{{range}}} function to observe data at equidistant time points, or you call it with a list of explicit time points, like
 
@@ -231,16 +231,16 @@ The function {{{observe}}} defines that values from the model variables {{{outpu
 observeAt(.0, .2, .5, .9)
 }}}
 
-which would observe only four instead of ten variable values. In the original experiment, ten values are observed for each of the two variables and foreach run, i.e. overall 10 * 2 * 20 = 400 data points are observed.
+which would observe only four instead of ten variable values. In the original experiment, ten values are observed for each of the two variables and for each of the twenty runs, i.e. overall 10 * 2 * 20 = 400 data points are observed.
 
-To access make accessing the results easier, SESSL allows you to //bind// the output to new names used throughout the experiment. For example,
+To access the results easier, SESSL allows you to //bind// the output to new names used throughout the experiment. For example,
 
 {{{
 #!scala
 observe("x" ~ "output1")
 }}}
 
-lets us observe the model variable {{{output1}}} and access it as {{{x}}} in the event handlers, as shown below:
+observes the model variable {{{output1}}} and allows to access it as {{{x}}} in the event handlers (but //not// as {{{output1}}} anymore), as shown below:
 
 {{{
 #!scala
@@ -268,7 +268,7 @@ new Experiment with Observation {
 }
 }}}
 
-Note that the names of these event handlers are different from those discussed in a prior section ({{{afterRun(...)}}} and so on); this is because experiment aspects that yield some data (like {{{Observation}}}) may define their own event handlers. This allows them to pass specific {{{result}}} objects into the event handlers, which provide helper functions and thus easy access to the recorded data (as in the sample code above).
+Note that the names of these event handlers are different from those discussed in a prior section ({{{afterRun(...)}}} and so on); this is because experiment aspects that yield some data (like {{{Observation}}}) may define their own event handlers. This allows them to pass specific {{{result}}} objects into the event handlers, which provide helper functions and thus simplify the access to the recorded data (as in the sample code above).
 
 == **Result Storage** ==
 
@@ -287,7 +287,7 @@ execute {
 
 The trait {{{DataSink}}} allows to configure a data sink via {{{dataSink = ...}}}, but //which kind// of data sink is available depends on your simulation system. In the above example, the JAMES II data sink for [[http://mysql.com|MySQL]] is configured to write the data to a schema {{{myresults}}}; user name, password, and server URL are not given and hence set to default values.
 
-If result storage is not yet supported by the SESSL binding you are using, and you need relatively few data (<< 1 GB), you may consider using result reporting instead.
+If result storage is not yet supported by the SESSL binding you are using, and you need relatively few data points (<< 1 GB), you may consider using result reporting instead.
 
 == **Reporting** ==
 
@@ -335,6 +335,12 @@ new Experiment with Observation with Report {
 }}}
 
 Report generation in JAMES II relies on the [[http://www.r-project.org|R]] programming language, [[http://www.latex-project.org|LaTeX]], and [[http://www.statistik.lmu.de/~leisch/Sweave|Sweave]]: a directory with the name {{{reportName}}} will be created, and the report will be written to an {{{Rtex}}} file. This file contains the LaTeX document and the R code to create the desired plots. The raw data is written into {{{csv}}} files within a separate folder {{{raw}}}. As seen above, the function {{{reportSection}}} can be used to structure the report, and additional functions like {{{histogram}}} or {{{boxPlot}}} are used to generate plots.
+
+To compile the report with Sweave, execute the following R command:
+
+{{{Sweave("path/to/report.Rtex")}}}
+
+This should produce {{{pdf}}} files for figures and a {{{tex}}} file for the report.
 
 == **Parallel Execution, Algorithm Configuration, Runtime Performance Analysis ...** ==
 
