@@ -141,17 +141,17 @@ Instead of generating all possible combinations of variable values, the followin
 
 {{{
 #!scala
-scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
+scan("x" <~ Range(1,1,10), "y" <~ (2,4,7) and "z" <~ ("one", "two", "three"))
 }}}
 
 It therefore generates the following value combinations:
 
 * {{{x = 1, y = 2, z = "one"}}}
-* {{{x = 1, y = 3, z = "two"}}}
-* {{{x = 1, y = 4, z = "three"}}}
+* {{{x = 1, y = 4, z = "two"}}}
+* {{{x = 1, y = 7, z = "three"}}}
 * {{{x = 2, y = 2, z = "one"}}}
 * ...
-* {{{x = 10, y = 4, z = "three"}}}
+* {{{x = 10, y = 7, z = "three"}}}
 
 Note that //multiple// variables can be combined via {{{and}}}, and that {{{scan}}} can also be called multiple times. Additional calls to {{{scan}}} are interpreted as full-factorial combinations; for example
 
