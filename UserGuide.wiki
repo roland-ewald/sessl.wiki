@@ -137,7 +137,7 @@ The example above also declares values for the variable {{{y}}}. Hence, it defin
 * ...
 * {{{x = 10, y = 7}}}
 
-Instead of generating all possible combinations of variable values, the following call to {{{scan}}} uses the {{{and}}} function to restrict {{{y}}} and {{{z}}} value combinations to single pairs, determined by the order of the values:
+Instead of generating all possible combinations of variable values, the following call to {{{scan}}} uses {{{and}}} to restrict the {{{y}}} and {{{z}}} value combinations to single pairs, determined by the order of the values:
 
 {{{
 #!scala
