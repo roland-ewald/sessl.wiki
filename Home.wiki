@@ -41,7 +41,7 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 
 Which of these features are available depends on the binding to a concrete simulation system.
 
-=== **Currently, bindings are available for:** ===
+=== **Bindings are currently available for:** ===
 
 * [[http://jamesii.org|JAMES II]]
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
