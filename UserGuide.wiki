@@ -222,7 +222,7 @@ new Experiment with Observation {
 }
 }}}
 
-This experiment simulates the model in {{{mymodel.sr}}} twenty times ({{{2}}} variable assignments (for {{{parameter}}}) * {{{10}}} replications = 20), until a simulation time of {{{1.0}}} is reached. The last two lines configure the observation, but this only compiles when {{{Observation}}} is mixed in (via {{{with Observation}}} in the first line).
+This experiment simulates the model in {{{mymodel.sr}}} twenty times (2 variable assignments (for {{{parameter}}}) * {{{10}}} replications = 20), until a simulation time of {{{1.0}}} is reached. The last two lines configure the observation, but this only compiles when {{{Observation}}} is mixed in (via {{{with Observation}}} in the first line).
 
 The function {{{observe}}} defines that values from the model variables {{{output1}}} and {{{output2}}} shall be observed. The function {{{observeAt}}} defines at which points in simulation time the model variables shall be observed. Here, you can either use the {{{range}}} function to observe data at equidistant time points, or you call it with a list of explicit time points, like
 
