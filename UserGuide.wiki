@@ -199,7 +199,7 @@ new Experiment {
 
 The above event handlers take arbitrary functions to react on each of the events, and also lend access to the current results (the {{{results}}} before the {{{=>}}} refers to the single argument of these function literals). Arbitrarily many event handlers can be specified. Please note that the run IDs are specific to the simulation system that is used, which allows to link the results back to other output the simulation system may produce.
 
-Also note that the result objects are //nested//, e.g. it is possible to access run and replication results via the {{{result}}} object passed into an  {{{afterExperiment}}} event handling function.
+Also note that the result objects are //nested//, e.g. it is possible to access run and replication results via the {{{result}}} object passed into an  {{{afterExperiment}}} event handling function (see section on reporting).
 
 == **Observing Simulation Output** ==
 
