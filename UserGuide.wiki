@@ -336,7 +336,7 @@ new Experiment with Observation with Report {
 
 Report generation in JAMES II relies on the [[http://www.r-project.org|R]] programming language, [[http://www.latex-project.org|LaTeX]], and [[http://www.statistik.lmu.de/~leisch/Sweave|Sweave]]: a directory with the name {{{reportName}}} will be created, and the report will be written to an {{{Rtex}}} file. This file contains the LaTeX document and the R code to create the desired plots. The raw data is written into {{{csv}}} files within a separate folder {{{raw}}}. As seen above, the function {{{reportSection}}} can be used to structure the report, and additional functions like {{{histogram}}} or {{{boxPlot}}} are used to generate plots.
 
-== **Parallel Execution, Algorithm Configuration, Performance Analysis...** ==
+== **Parallel Execution, Algorithm Configuration, Runtime Performance Analysis ...** ==
 
 This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [[https://bitbucket.org/roland_ewald/sessl/src|test code]] of the bindings, see the packages {{{tests.sessl.*}}}.
 
