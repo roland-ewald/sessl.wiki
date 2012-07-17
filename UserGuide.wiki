@@ -204,7 +204,7 @@ Also note that the result objects are //nested//, e.g. it is possible to access 
 == **Observing Simulation Output** ==
 
 Simulation output is not automatically collected, as this may severely slow down the execution and is not always necessary. To observe any output, you need to use Scala traits (which are [[https://en.wikipedia.org/wiki/Mixin|mixins]]).
-This mechanism is used in SESSL whenever a certain simulation experiment //aspect// should be configured, which is not always relevant. 
+This mechanism is used in SESSL whenever a certain simulation experiment //aspect// should be configured, i.e. a certain facet of the experiment execution that is not always relevant. 
 These traits are provided by the binding to the simulation system, so that a systems (or its SESSL binding) do need to offer support for //all// aspects of simulation systems. 
 In JAMES II, for example, {{{Observation}}} currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. (other formalisms will be supported on demand - just use the [[https://bitbucket.org/roland_ewald/sessl/issues|issue tracker]]).
 
