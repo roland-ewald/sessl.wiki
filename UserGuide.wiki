@@ -44,7 +44,7 @@ execute(exp1,exp2)
 
 == ** A Simple Experiment ** ==
 
-Experiments are specified within a {{{new Experiment}}} block. //(Technically speaking, you instantiate an anonymous sub-class of the {{{Experiment}}} class, which is provided by the binding you use, and your specification statements are its constructor.//).
+Experiments are specified within a {{{new Experiment}}} block. //(Technically speaking, you instantiate an anonymous sub-class of the {{{Experiment}}} class, which is provided by the binding you use, and your specification statements are its constructor.//)
 A simple experiment would look like this:
 
 {{{
@@ -61,7 +61,7 @@ execute{
 }
 }}}
 
-This experiment simulates the model stored in file {{{model.sr}}} (in the working directory), and stops after a simulation time of {{{100}}} time units (e.g., seconds or hours, depends on the time scale used by the simulator). After the first run has finished, the simulation is repeated once more, i.e. {{{2}}} replications are conducted.
+This experiment simulates the model stored in file {{{model.sr}}} (in the working directory), and stops after a simulation time of {{{100}}} time units (e.g., seconds or hours, depending on the time scale of the simulation). After the first run has finished, the simulation is repeated once more, i.e. {{{2}}} replications are conducted.
 
 == **Replication and Stop Conditions** ==
 
@@ -92,10 +92,13 @@ execute{
 }
 }}}
 
-The logical expressions for stop conditions can be arbitrarily complex, but can only be set **__once__** in an experiment (i.e., the above example is not valid, as stopCondition is assigned four times).
-Note that {{{and}}} and {{{or}}} are //functions//, i.e. operator precendence would not be as expected in the last example without putting the expression with the {{{and}}} function into parentheses. Therefore, it is advisable to explicitly put parentheses into all more complex conditions that are joined with {{{and}}} and {{{or}}}. The configuration of {{{replicationCondition}}} works similarly.
+The logical expressions for stop conditions can be arbitrarily complex, but may only be set **__once__** in an experiment (i.e., the above example is not valid, as stopCondition is assigned four times).
+Note that {{{and}}} and {{{or}}} are //functions//, i.e. operator precendence would not be as expected in the last example without putting the expression with the {{{and}}} function into parentheses. Therefore, it is advisable to use parentheses for all more complex conditions that are joined with {{{and}}} and {{{or}}}. The configuration of {{{replicationCondition}}} works similarly.
 
-In case you want to set a certain model parameter, e.g. {{{x}}} to a specified value for the //whole// experiment (in this case {{{42}}}), you can do so as follows:
+== **Specifying Model Parameters** ==
+
+In case you want to set a model parameter (e.g. {{{x}}}) to a fixed value for the //whole// experiment (e.g. {{{42}}}), you can do so as follows:
+
 {{{
 #!scala
 new Experiment {
@@ -103,10 +106,6 @@ new Experiment {
   set("x" <~ 42)
 }
 }}}
-
-The next section describes how to specify values for model parameters that shall be varied throughout the experiment.
-
-== **Parameter Scans** ==
 
 The function {{{scan}}} is used to specify parameter scans. It can be called multiple times, each time specifying a parameter name and a sequence of values over which this model parameter shall be iterated. For example, the following code specifies that three different model setups shall be simulated in the experiment, one with {{{y}}} set to {{{2}}}, one with {{{y}}} set to {{{3}}}, and one with {{{y}}} set to {{{4}}}:
 
