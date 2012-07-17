@@ -157,7 +157,7 @@ Note that //multiple// variables can be combined via {{{and}}}, and that {{{scan
 
 {{{
 #!scala
-scan("x" <~ Range(1,1,10), "y" <~ (2,3,4) and "z" <~ ("one", "two", "three"))
+scan("x" <~ Range(1,1,10), "y" <~ (2,4,7) and "z" <~ ("one", "two", "three"))
 scan("a" <~ Range(10,10,100))
 }}}
 
@@ -167,13 +167,13 @@ generates these combinations (10 * 3 * 10 = 300 overall):
 * {{{x = 1, y = 2, z = "one", a = 20}}}
 * ...
 * {{{x = 1, y = 2, z = "one", a = 100}}}
-* {{{x = 1, y = 3, z = "two", a = 10}}}
+* {{{x = 1, y = 4, z = "two", a = 10}}}
 * ...
-* {{{x = 1, y = 4, z = "three", a = 100}}}
+* {{{x = 1, y = 7, z = "three", a = 100}}}
 * ...
 * {{{x = 2, y = 2, z = "one", a = 10}}}
 * ...
-* {{{x = 10, y = 4, z = "three", a = 100}}}
+* {{{x = 10, y = 7, z = "three", a = 100}}}
 
 Strings, integers, and floating point numbers are supported as variable types. 
 
