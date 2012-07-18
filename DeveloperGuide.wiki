@@ -10,4 +10,8 @@
 
 * Currently, we use [[http://junit.org|JUnit]] for testing. Please make sure your tests can execute in any test environment (or are skipped if the environment is different).
 
+* To make your own release, you can use the [[http://maven.apache.org/plugins/maven-release-plugin|Maven release plugin]]. Just execute
+
+{{{mvn release:prepare -Dsessl.source.repository=.}}}
+
 * If anything else is unclear, [[mailto:roland.ewald@acm.org|just get in touch]].
