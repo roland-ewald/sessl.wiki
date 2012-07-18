@@ -17,7 +17,7 @@ execute{
   new Experiment {
     model = "my.model"
     stopCondition = AfterWallClockTime(seconds = 3) or AfterSimSteps(100)
-    scan("x" <~ Range(1,1,10), "y" <~ Range(2,2,20))
+    scan("x" <~ range(1,1,10), "y" <~ range(2,2,20))
     replications = 10
   }
 }
