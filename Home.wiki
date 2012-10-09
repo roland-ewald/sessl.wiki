@@ -1,8 +1,8 @@
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
-<<float right>>
+ {float: right}
 [[http://www.sessl.org|{{images/sessl-logo-small.png|SESSL Logo}}]]
-<</float>>
+{float}
 
 * SESSL is a domain-specific language for simulation experiments.//
 * SESSL is implemented in [[http://scala-lang.org|Scala]], hence fully compatible with Java.//
