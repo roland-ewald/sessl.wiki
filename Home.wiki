@@ -1,13 +1,13 @@
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
-* SESSL is a domain-specific language for simulation experiments.//
-* SESSL is implemented in [[http://scala-lang.org|Scala]], hence fully compatible with Java.//
-* SESSL experiments are reproducible and easy to specify.//
-* SESSL is open source ([[http://www.apache.org/licenses/LICENSE-2.0.html|Apache 2.0 license]]). //
+|SESSL ... ||
+|* is a domain-specific language for simulation experiments.||
+|* SESSL is implemented in [[http://scala-lang.org|Scala]], hence fully compatible with Java.|[[http://www.sessl.org|{{images/sessl-logo-small.png|SESSL Logo}}]]|
+|* SESSL experiments are reproducible and easy to specify.||
+|* SESSL is open source ([[http://www.apache.org/licenses/LICENSE-2.0.html|Apache 2.0 license]]). ||
 
-<<float right>>
-[[http://www.sessl.org|{{images/sessl-logo-small.png|SESSL Logo}}]]
-<</float>>
+
+
 
 === **Sample experiment** ===
 
