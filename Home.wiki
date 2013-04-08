@@ -48,7 +48,7 @@ The functionality available depends on the binding that is used. (So far, the JA
 
 == **Installation** ==
 
-Simply [[https://bitbucket.org/roland_ewald/sessl/downloads|download]] the latest release and add the JAR files to your project. This assumes that you already have [[http://scala-lang.org|Scala]] (version 2.9.2) installed.
+Simply [[https://bitbucket.org/alesia/sessl/downloads|download]] the latest release and add the JAR files to your project. This assumes that you already have [[http://scala-lang.org|Scala]] (version 2.9.2) installed.
 
 === **Using Maven** ===
 
