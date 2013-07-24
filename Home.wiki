@@ -33,7 +33,7 @@ A parameter scan is configured, where the model parameters {{{x}}} and {{{y}}} a
 * **Runtime performance analysis**
 * **Complex replication and simulation stopping conditions**
 * **Algorithm configuration** (RNGs, simulators, etc.)
-* **Simulation-based optimization** (implementations of this aspect are not released yet)
+* **Simulation-based optimization**
 
 Which of these features are available depends on the binding to a concrete simulation system.
 
@@ -42,6 +42,8 @@ Which of these features are available depends on the binding to a concrete simul
 * [[http://jamesii.org|JAMES II]]
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
 * [[http://omnetpp.org|OMNeT++]] (requires separate installation of OMNeT++ 4.2)
+* [[http://www.iro.umontreal.ca/~simardr/ssj/indexe.html|Stochastic Simulation in Java library (SSJ)]]  (the binding is available in a [[https://bitbucket.org/alesia/sessl-ssj|separate repostitory]], due to potential license problems)]]
+* [[http://opt4j.sourceforge.net|Opt4J]] (for simulation-based optimization)
 
 If you want to use SESSL with another simulation system, [[mailto:roland.ewald@acm.org|just get in touch]] --- developing a new binding is usually straightfoward (also see the [[DeveloperGuide|Developer Guide]]).
 The functionality available depends on the binding that is used. (So far, the JAMES II binding is the most powerful one.)
