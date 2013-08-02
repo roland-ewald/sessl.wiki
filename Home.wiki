@@ -91,7 +91,7 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 * [[UserGuide|User Guide]]
 * [[DeveloperGuide|Developer Guide]]
-* [[https://dl.dropbox.com/u/9062065/uni/documents/alesia/wsc2012/poster-sessl.pdf|Poster]] at the [[http://wintersim.org|Wintersim '12]] introducing the general ideas behind SESSL ([[http://wwwmosi.informatik.uni-rostock.de/mosi/veroeffentlichungen/posterreference.2012-10-18.2118824779|abstract & bibtex]], [[http://de.slideshare.net/roland_ewald/sessl-poster-madness-wsc12|madness slides]])
+* [[https://dl.dropbox.com/u/9062065/uni/documents/alesia/wsc2012/poster-sessl.pdf|Poster]] at the [[http://wintersim.org|Wintersim '12]] introducing the general ideas behind SESSL ([[http://wwwmosi.informatik.uni-rostock.de/Plone/en/pubs/posterreference201210182118824779|abstract & bibtex]], [[http://de.slideshare.net/roland_ewald/sessl-poster-madness-wsc12|madness slides]])
 
 == **How to contribute** ==
 
