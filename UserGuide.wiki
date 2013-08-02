@@ -344,7 +344,7 @@ This should produce {{{pdf}}} files for figures and a {{{tex}}} file for the rep
 
 == **Simulation-based Optimization** ==
 
-There is a generic interface for optimization, located in package {{{sessl.optimization}}}. Currently, only [[http://opt4j.sourceforge.net|Opt4J]] is supported. Both minimization, maximization, and multi-objective experiments can be specified. Here is a small sample experiment that maximizes the mean of species {{{S0}}} at simulation time {{{0.8}}} by adapting two parameters, {{{p}}} and {{{n}}}:
+There is a generic interface for optimization, located in package {{{sessl.optimization}}}. Currently, only [[http://opt4j.sourceforge.net|Opt4J]] is supported. Minimization, maximization, and multi-objective experiments can be specified. Here is a small sample experiment that maximizes the mean of species {{{S0}}} at simulation time {{{0.8}}} by adapting two parameters, {{{p}}} and {{{n}}}:
 
 {{{
 #!scala
