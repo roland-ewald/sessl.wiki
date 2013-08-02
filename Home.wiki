@@ -95,7 +95,7 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 == **How to contribute** ==
 
-Please use the [[https://bitbucket.org/roland_ewald/sessl/issues?status=new&status=open|issue tracker]] for feature requests and bug reports.
+Please use the [[https://bitbucket.org/alesia/sessl/issues?status=new&status=open|issue tracker]] for feature requests and bug reports.
 
 Contributions, particularly regarding bindings for other simulation systems, are always welcome.
 
