@@ -293,7 +293,7 @@ If result storage is not yet supported by the SESSL binding you are using, and y
 
 Result reporting is currently only supported by the SESSL binding for JAMES II, but fortunately this can be mixed into //any other// SESSL experiment.
 
-The following code sample shows the usage of the {{{Report}}}} trait:
+The following code sample shows the usage of the {{{Report}}} trait:
 
 {{{
 #!scala
@@ -341,6 +341,41 @@ To compile the report with Sweave, execute the following R command:
 {{{Sweave("path/to/report.Rtex")}}}
 
 This should produce {{{pdf}}} files for figures and a {{{tex}}} file for the report.
+
+== **Simulation-based Optimization** ==
+
+There is a generic interface for optimization, located in package {{{sessl.optimization}}}. Currently, only [[http://opt4j.sourceforge.net|Opt4J]] is supported. Both minimization, maximization, and multi-objective experiments can be specified. Here is a small sample experiment that maximizes the mean of species {{{S0}}} at simulation time {{{0.8}}} by adapting two parameters, {{{p}}} and {{{n}}}:
+
+{{{
+#!scala
+import sessl._
+import sessl.optimization._
+ 
+//Bindings: we use JAMES II for simulation and opt4J for optimization
+import sessl.james._
+import sessl.opt4j._
+ 
+maximize { (params, objective) =>
+  execute{
+    new Experiment with Observation with ParallelExecution {
+      model = "java://examples.sr.LinearChainSystem"
+      set("propensity" <~ params("p")) //Set model parameters as defined by optimizer
+      set("numOfInitialParticles" <~ params("n"))
+      stopTime = 1.0
+      replications = 10
+      observe("S0", "S1")
+      observeAt(0.8)
+      withReplicationsResult(results => {
+        objective <~ results.mean("S0") //Store value of objective function
+      })
+    }
+  }
+} using (new Opt4JSetup {
+  param("p", 1, 1, 15) // Optimization parameter bounds
+  param("n", 10000, 100, 15000)
+  optimizer = EvolutionaryAlgorithm(generations = 30, alpha = 10) //Configure optimizer
+})
+}}}
 
 == **Parallel Execution, Algorithm Configuration, Runtime Performance Analysis ...** ==
 
