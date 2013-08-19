@@ -50,7 +50,36 @@ The functionality available depends on the binding that is used. (So far, the JA
 
 == **Installation** ==
 
-Simply [[https://bitbucket.org/alesia/sessl/downloads|download]] the latest release and add the JAR files to your project. This assumes that you already have [[http://scala-lang.org|Scala]] (version 2.9.2) installed.
+=== ** New Project: a 3 Minute Setup** ===
+
+The easiest way to try out SESSL is to clone the sample repository at [[https://bitbucket.org/alesia/sessl-samples]] and execute the Maven project inside. This assumes you have [[http://mercurial.selenic.com|Mercurial]], [[http://jdk7.java.net|Java 7]] and [[http://maven.apache.org/| Maven 3]] installed.
+
+Open the command line and do
+
+{{{
+#!bash
+hg clone https://bitbucket.org/alesia/sessl-samples
+}}}
+
+and then
+
+{{{
+#!bash
+cd sessl-samples
+}}}
+
+and finally
+
+{{{
+#!bash
+mvn scala:run
+}}}
+
+which executes the included sample experiments (see [[https://bitbucket.org/alesia/sessl-samples]] for details).
+
+=== **Existing Project** ===
+
+Alternatively, you can [[https://bitbucket.org/alesia/sessl/downloads|download]] the latest release and add the JAR files to your project. This assumes that you already have [[http://scala-lang.org|Scala]] (version 2.10.2) installed.
 
 === **Using Maven** ===
 
