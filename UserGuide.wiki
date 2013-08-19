@@ -379,6 +379,6 @@ maximize { (params, objective) =>
 
 == **Parallel Execution, Algorithm Configuration, Runtime Performance Analysis ...** ==
 
-This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [[https://bitbucket.org/roland_ewald/sessl/src|test code]] of the bindings, see the packages {{{tests.sessl.*}}}.
+This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [[https://bitbucket.org/alesia/sessl-samples|sample experiments repository]] and the [[https://bitbucket.org/roland_ewald/sessl/src|test code]] of the bindings (see packages {{{tests.sessl.*}}}).
 
 If you have any more specific questions or need help, [[mailto:roland.ewald@acm.org|just write a  mail]].
