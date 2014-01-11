@@ -118,10 +118,13 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 == **Documentation** ==
 
+* the paper //SESSL: A Domain-Specific Language for Simulation Experiments//, by Roland Ewald and Adelinde M. Uhrmacher, to appear in the //ACM Transactions on Modeling and Computer Simulation// (preprints available on request)
 * [[UserGuide|User Guide]]
 * [[DeveloperGuide|Developer Guide]]
 * [[https://altair.informatik.uni-rostock.de/jira/secure/IssueNavigator.jspa?mode=hide&requestId=10500|Issue Tracker]]
 * [[https://dl.dropbox.com/u/9062065/uni/documents/alesia/wsc2012/poster-sessl.pdf|Poster]] at the [[http://wintersim.org|Wintersim '12]] introducing the general ideas behind SESSL ([[http://informs-sim.org/wsc12papers/includes/files/pos104.pdf|abstract]], [[http://de.slideshare.net/roland_ewald/sessl-poster-madness-wsc12|madness slides]])
+
+
 
 == **How to contribute** ==
 
