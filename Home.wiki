@@ -90,7 +90,7 @@ If you use Maven, you can simply add dependencies to {{{sessl}}} (or {{{sessl-ja
 <dependency>
   <groupId>org.sessl</groupId>
   <artifactId>sessl</artifactId> <!-- Change to desired binding -->
-  <version>0.8</version> <!-- Use current version here-->
+  <version>0.9</version> <!-- Use current version here-->
 </dependency>
 }}}
 
