@@ -118,7 +118,6 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 == **Documentation** ==
 
-* //SESSL: A Domain-Specific Language for Simulation Experiments//, by Roland Ewald and Adelinde M. Uhrmacher, to appear in the //ACM Transactions on Modeling and Computer Simulation// (preprints available on request)
 * [[UserGuide|User Guide]]
 * [[DeveloperGuide|Developer Guide]]
 * [[https://altair.informatik.uni-rostock.de/jira/secure/IssueNavigator.jspa?mode=hide&requestId=10500|Issue Tracker]]
@@ -133,6 +132,17 @@ Please use the [[https://altair.informatik.uni-rostock.de/jira/secure/IssueNavig
 Contributions, particularly regarding bindings for other simulation systems, are always welcome.
 
 For more details, see the [[DeveloperGuide|Developer Guide]].
+
+== **How to cite** ==
+
+R. Ewald and A. M. Uhrmacher. //[[http://dx.doi.org/10.1145/2567895|SESSL: A Domain-Specific Language for Simulation Experiments.]]// ACM Transactions on Modeling and Computer Simulation 24(2), February 2014
+
+(preprints available on request)
+
+== **Source Code Contributions** ==
+
+* @roland_ewald
+* @Phoenow
 
 == **Acknowledgements** ==
 
