@@ -41,6 +41,7 @@ Which of these features are available depends on the binding to a concrete simul
 
 * [[http://jamesii.org|JAMES II]]
 * [[http://www.ra.cs.uni-tuebingen.de/software/SBMLsimulator|SBMLsimulator]]
+* [[http://sbw.sourceforge.net/|Systems Biology Workbench]]
 * [[http://omnetpp.org|OMNeT++]] (requires separate installation of OMNeT++ 4.2)
 * [[http://www.iro.umontreal.ca/~simardr/ssj/indexe.html|Stochastic Simulation in Java library (SSJ)]]  (the binding is available in a [[https://bitbucket.org/alesia/sessl-ssj|separate repostitory]], due to potential license problems)
 * [[http://opt4j.sourceforge.net|Opt4J]] (for simulation-based optimization)
