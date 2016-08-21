@@ -1,3 +1,9 @@
+= **REPOSITORY MOVED!**
+
+The contents of this repository have been moved to [[https://git.informatik.uni-rostock.de/mosi/sessl|a new location]], where it will be maintained further. 
+
+The code in this repository will not be updated anymore, and is only kept for reference.
+
 = **SESSL: Simulation Experiment Specification via a Scala Layer** =
 
 * SESSL is a domain-specific language for simulation experiments.
