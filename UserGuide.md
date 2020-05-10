@@ -362,4 +362,4 @@ maximize { (params, objective) =>
 
 ### Parallel Execution, Algorithm Configuration, Runtime Performance Analysis ...
 
-This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [sample experiments repository](https://github.com/roland-ewald/sessl-examples) and the [test code](https://github.com/roland-ewald/sessl/src) of the bindings (see packages `tests.sessl.*`).
+This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [sample experiments repository](https://github.com/roland-ewald/sessl-examples) and the [test code](https://github.com/roland-ewald/sessl/) of the bindings (see packages `tests.sessl.*`).
