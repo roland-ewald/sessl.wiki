@@ -89,11 +89,11 @@ execute{
 ```
 
 The logical expressions for stop conditions can be arbitrarily complex, but may only be set **once** in an experiment (i.e., the above example is not valid, as stopCondition is assigned four times).
-Note that `and` and `or` are //functions//, i.e. operator precendence would not be as expected in the last example without putting the expression with the `and` function into parentheses. Therefore, it is advisable to use parentheses for all more complex conditions that are joined with `and` and `or`. The configuration of `replicationCondition` works similarly.
+Note that `and` and `or` are _functions_, i.e. operator precendence would not be as expected in the last example without putting the expression with the `and` function into parentheses. Therefore, it is advisable to use parentheses for all more complex conditions that are joined with `and` and `or`. The configuration of `replicationCondition` works similarly.
 
 ### Specifying Model Parameters
 
-In case you want to set a model parameter (e.g. `x`) to a fixed value for the //whole// experiment (e.g. `42`), you can do so as follows:
+In case you want to set a model parameter (e.g. `x`) to a fixed value for the _whole_ experiment (e.g. `42`), you can do so as follows:
 
 ```scala
 new Experiment {
@@ -145,7 +145,7 @@ It therefore generates the following value combinations:
 * ...
 * `x = 10, y = 7, z = "three"`
 
-Note that //multiple// variables can be combined via `and`, and that `scan` can also be called multiple times. Additional calls to `scan` are interpreted as full-factorial combinations; for example
+Note that _multiple_ variables can be combined via `and`, and that `scan` can also be called multiple times. Additional calls to `scan` are interpreted as full-factorial combinations; for example
 
 ```scala
 scan("x" <~ Range(1,1,10), "y" <~ (2,4,7) and "z" <~ ("one", "two", "three"))
@@ -169,7 +169,7 @@ Strings, integers, and floating point numbers are supported as variable types.
 
 ### Event Handling
 
-Since both the number of value combinations (also called //variable assignments// in SESSL) and the number of replications can be quite large, SESSL allows you to react whenever a simulation run is finished, or the replications to be simulated for a certain variable assignment are finished, or the whole experiment is finished. 
+Since both the number of value combinations (also called _variable assignments_ in SESSL) and the number of replications can be quite large, SESSL allows you to react whenever a simulation run is finished, or the replications to be simulated for a certain variable assignment are finished, or the whole experiment is finished. 
 
 Event handling code can be added as follows:
 
@@ -189,14 +189,14 @@ new Experiment {
 
 The above event handlers take arbitrary functions to react on each of the events, and also lend access to the current results (the `results` before the `=>` refers to the single argument of these function literals). Arbitrarily many event handlers can be specified. Please note that the IDs of individual simulation runs are specific to the given simulation system, which allows to link the results back to other output the simulation system may produce.
 
-Also note that the result objects are //nested//, e.g. it is possible to access run and replication results via the `result` object passed into an  `afterExperiment` event handling function (see section on reporting).
+Also note that the result objects are _nested_, e.g. it is possible to access run and replication results via the `result` object passed into an  `afterExperiment` event handling function (see section on reporting).
 
 ### Observing Simulation Output
 
-Simulation output is not automatically collected, as this may severely slow down the execution and is not always necessary. To observe any output, you need to use Scala traits (which are [[https://en.wikipedia.org/wiki/Mixin|mixins]]).
-This mechanism is used in SESSL whenever a certain simulation experiment //aspect// should be configured, i.e. a certain facet of the experiment execution that is not always relevant. 
-The SESSL traits are provided by the binding to the simulation system, so that a system (or its SESSL binding) does not need to offer support for //all// aspects of simulation systems. 
-In JAMES II, for example, `Observation` currently only works for [[https://en.wikipedia.org/wiki/Gillespie_algorithm|Species-Reaction models]]. //(Other formalisms will be supported on demand - just use the [[https://bitbucket.org/alesia/sessl/issues?status=new&status=open|issue tracker]].)//
+Simulation output is not automatically collected, as this may severely slow down the execution and is not always necessary. To observe any output, you need to use Scala traits (which are [mixins](https://en.wikipedia.org/wiki/Mixin)).
+This mechanism is used in SESSL whenever a certain simulation experiment _aspect_ should be configured, i.e. a certain facet of the experiment execution that is not always relevant. 
+The SESSL traits are provided by the binding to the simulation system, so that a system (or its SESSL binding) does not need to offer support for _all_ aspects of simulation systems. 
+In JAMES II, for example, `Observation` currently only works for [Species-Reaction models](https://en.wikipedia.org/wiki/Gillespie_algorithm).
 
 Configuring a simulation experiment to observe certain variables can be done as follows:
 
@@ -221,13 +221,13 @@ observeAt(.0, .2, .5, .9)
 
 which would observe only four instead of ten variable values. In the original experiment, ten values are observed for each of the two variables and for each of the twenty runs, i.e. overall 10 * 2 * 20 = 400 data points are observed.
 
-To access the results easier, SESSL allows you to //bind// the output to new names used throughout the experiment. For example,
+To access the results easier, SESSL allows you to _bind_ the output to new names used throughout the experiment. For example,
 
 ```scala
 observe("x" ~ "output1")
 ```
 
-observes the model variable `output1` and allows to access it as `x` in the event handlers (but //not// as `output1` anymore), as shown below:
+observes the model variable `output1` and allows to access it as `x` in the event handlers (but _not_ as `output1` anymore), as shown below:
 
 ```scala
 new Experiment with Observation {
@@ -270,13 +270,13 @@ execute {
 }
 ```
 
-The trait `DataSink` allows to configure a data sink via `dataSink = ...`, but //which kind// of data sink is available depends on your simulation system. In the above example, the JAMES II data sink for [[http://mysql.com|MySQL]] is configured to write the data to a schema `myresults`; user name, password, and server URL are not given and hence set to default values.
+The trait `DataSink` allows to configure a data sink via `dataSink = ...`, but _which kind_ of data sink is available depends on your simulation system. In the above example, the JAMES II data sink for [MySQL](http://mysql.com) is configured to write the data to a schema `myresults`; user name, password, and server URL are not given and hence set to default values.
 
 If result storage is not yet supported by the SESSL binding you are using, and you need relatively few data points (<< 1 GB), you may consider using result reporting instead.
 
 ### Reporting
 
-Result reporting is currently only supported by the SESSL binding for JAMES II, but fortunately this can be mixed into //any other// SESSL experiment.
+Result reporting is currently only supported by the SESSL binding for JAMES II, but fortunately this can be mixed into _any other_ SESSL experiment.
 
 The following code sample shows the usage of the `Report` trait:
 
@@ -318,7 +318,7 @@ new Experiment with Observation with Report {
 }
 ```
 
-Report generation in JAMES II relies on the [[http://www.r-project.org|R]] programming language, [[http://www.latex-project.org|LaTeX]], and [[http://www.statistik.lmu.de/~leisch/Sweave|Sweave]]: a directory with the name `reportName` will be created, and the report will be written to an `Rtex` file. This file contains the LaTeX document and the R code to create the desired plots. The raw data is written into `csv` files within a separate folder `raw`. As seen above, the function `reportSection` can be used to structure the report, and additional functions like `histogram` or `boxPlot` are used to generate plots.
+Report generation in JAMES II relies on the [R](http://www.r-project.org) programming language, [LaTeX](http://www.latex-project.org), and [Sweave](http://www.statistik.lmu.de/~leisch/Sweave): a directory with the name `reportName` will be created, and the report will be written to an `Rtex` file. This file contains the LaTeX document and the R code to create the desired plots. The raw data is written into `csv` files within a separate folder `raw`. As seen above, the function `reportSection` can be used to structure the report, and additional functions like `histogram` or `boxPlot` are used to generate plots.
 
 To compile the report with Sweave, execute the following R command:
 
@@ -328,7 +328,7 @@ This should produce `pdf` files for figures and a `tex` file for the report.
 
 ### Simulation-based Optimization
 
-There is a generic interface for optimization, located in package `sessl.optimization`. Currently, only [[http://opt4j.sourceforge.net|Opt4J]] is supported. Minimization, maximization, and multi-objective experiments can be specified. Here is a small sample experiment that maximizes the mean of species `S0` at simulation time `0.8` by adapting two parameters, `p` and `n`:
+There is a generic interface for optimization, located in package `sessl.optimization`. Currently, only [Opt4J](http://opt4j.sourceforge.net) is supported. Minimization, maximization, and multi-objective experiments can be specified. Here is a small sample experiment that maximizes the mean of species `S0` at simulation time `0.8` by adapting two parameters, `p` and `n`:
 
 ```scala
 import sessl._
@@ -362,4 +362,4 @@ maximize { (params, objective) =>
 
 ### Parallel Execution, Algorithm Configuration, Runtime Performance Analysis ...
 
-This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [[https://bitbucket.org/alesia/sessl-samples|sample experiments repository]] and the [[https://bitbucket.org/alesia/sessl/src|test code]] of the bindings (see packages `tests.sessl.*`).
+This documentation is not complete and will (hopefully) grow over time. In any case, more examples can be found in the [sample experiments repository](https://github.com/roland-ewald/sessl-examples) and the [test code](https://github.com/roland-ewald/sessl/src) of the bindings (see packages `tests.sessl.*`).
