@@ -156,5 +156,5 @@ The development of this tool was supported by the DFG (German Research Foundatio
 
 [![DFG](images/dfg-logo.jpg)](http://www.dfg.de)|[![University of Rostock](images/unirostock-logo.png)](http://www.uni-rostock.de)
 ------|------
-[![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi)
-[![Research Training Group dIEM oSiRiS](images/diemosiris-logo.png)](http://www.diemosiris.de)|[![ALeSiA project](images/alesia-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667)
+[![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](https://mosi.informatik.uni-rostock.de/)
+[![Research Training Group dIEM oSiRiS](images/diemosiris-logo.png)](http://www.diemosiris.de)|[![ALeSiA project](images/alesia-logo.png)](https://mosi.informatik.uni-rostock.de/forschung/abgeschlossene-projekte-eine-auswahl/alesia/)
