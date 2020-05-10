@@ -60,19 +60,19 @@ The functionality available depends on the binding that is used. (So far, the JA
 
 #### New Project: a 3 Minute Setup
 
-The easiest way to try out SESSL is to clone the sample repository at [`https://github.com/roland-ewald/sessl-samples`](https://github.com/roland-ewald/sessl-samples) and execute the Maven project inside. 
+The easiest way to try out SESSL is to clone the sample repository at [`https://github.com/roland-ewald/sessl-examples`](https://github.com/roland-ewald/sessl-examples) and execute the Maven project inside. 
 This assumes you have git, [Java 7](http://jdk7.java.net) and [Maven 3](http://maven.apache.org/) installed.
 
 Open the command line and do
 
 ```bash
-git clone https://github.com/roland-ewald/sessl-samples
+git clone https://github.com/roland-ewald/sessl-examples
 ```
 
 and then
 
 ```bash
-cd sessl-samples
+cd sessl-examples
 ```
 
 and finally
@@ -81,7 +81,7 @@ and finally
 mvn scala:run
 ```
 
-which executes the included sample experiments (see https://github.com/roland-ewald/sessl-samples for details).
+which executes the included sample experiments (see https://github.com/roland-ewald/sessl-examples for details).
 
 ### Existing Project
 
@@ -122,11 +122,9 @@ The SESSL artifacts and their dependencies are available via a public repository
 
 ### Documentation
 
-* [[UserGuide|User Guide]]
-* [[DeveloperGuide|Developer Guide]]
-* [[https://altair.informatik.uni-rostock.de/jira/secure/IssueNavigator.jspa?mode=hide&requestId=10500|Issue Tracker]]
-* [[https://dl.dropbox.com/u/9062065/uni/documents/alesia/wsc2012/poster-sessl.pdf|Poster]] at the [[http://wintersim.org|Wintersim '12]] introducing the general ideas behind SESSL ([[http://informs-sim.org/wsc12papers/includes/files/pos104.pdf|abstract]], [[http://de.slideshare.net/roland_ewald/sessl-poster-madness-wsc12|madness slides]])
-
+* [User Guide](./UserGuide.md)
+* [Developer Guide](./DeveloperGuide.md)
+* [Poster](https://informs-sim.org/wsc12papers/includes/files/pos104.pdf) at the [Wintersim '12](http://wintersim.org) introducing the general ideas behind SESSL ([madness slides](http://de.slideshare.net/roland_ewald/sessl-poster-madness-wsc12))
 
 
 ### How to contribute
@@ -141,7 +139,7 @@ For more details, see the [Developer Guide](./DeveloperGuide.md).
 
 R. Ewald and A. M. Uhrmacher. 
 
-SESSL: A Domain-Specific Language for Simulation Experiments.](http://dx.doi.org/10.1145/2567895)
+[SESSL: A Domain-Specific Language for Simulation Experiments.](http://dx.doi.org/10.1145/2567895)
 
 ACM Transactions on Modeling and Computer Simulation 24(2), February 2014
 
@@ -156,6 +154,7 @@ ACM Transactions on Modeling and Computer Simulation 24(2), February 2014
 
 The development of this tool was supported by the DFG (German Research Foundation) via the [research training group 1387 (dIEM oSiRiS)](http://diemosiris.de) and the ALeSiA research project (grant //[`EW 127/1-1`](http://gepris.dfg.de/gepris/OCTOPUS/?module=gepris&task=showDetail&context=projekt&id=213221189)). The work on both projects was carried out in the [Modeling & Simulation research group](https://mosi.informatik.uni-rostock.de/) at the [Institute for Computer Science](http://www.informatik.uni-rostock.de) of the [University of Rostock](http://www.uni-rostock.de).
 
-|[[http://www.dfg.de|{{images/dfg-logo.jpg|DFG}}]]|[[http://www.uni-rostock.de|{{images/unirostock-logo.png|University of Rostock}}]]|
-|[[http://www.informatik.uni-rostock.de|{{images/ifi-logo.png|Institute of Computer Science @ University of Rostock}}]]|[[http://wwwmosi.informatik.uni-rostock.de/mosi|{{images/mosi-logo.png|Modeling & Simulation Research Group @ University of Rostock}}]]|
-|[[http://www.diemosiris.de|{{images/diemosiris-logo.png|Research Training Group dIEM oSiRiS}}]]|[[{{images/alesia-logo.png|ALeSiA project}}]]|
+[![DFG](images/dfg-logo.jpg)](http://www.dfg.de)|[![University of Rostock](images/unirostock-logo.png)](http://www.uni-rostock.de)
+------|------
+[![Institute of Computer Science @ University of Rostock](images/ifi-logo.png)](http://www.informatik.uni-rostock.de)|[![Modeling & Simulation Research Group @ University of Rostock](images/mosi-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi)
+[![Research Training Group dIEM oSiRiS](images/diemosiris-logo.png)](http://www.diemosiris.de)|[![ALeSiA project](images/alesia-logo.png)](http://wwwmosi.informatik.uni-rostock.de/mosi/projekte/researchproject.2012-03-30.5547975667)
